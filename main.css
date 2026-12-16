@@ -1,0 +1,34 @@
+#hotbar:has(#qm-menu){overflow:visible}
+#qm-menu,.qm-alert,dialog.qm{background:var(--app-background,#17282e);color:var(--text-color-2,#f7eddb);border:1px solid var(--color-primary-2,#be965d);border-radius:var(--border-radius,8px);box-shadow:0 6px 22px #0007;font:15px/1.4 system-ui}
+#qm-menu{position:fixed;left:16px;bottom:62px;z-index:79;width:max-content;height:36px;padding:6px 12px;pointer-events:auto}
+#hotbar>#qm-menu{position:absolute;left:0;bottom:calc(100% + 9px)}
+#hotbar:has(#qm-flurry-bar)>#qm-menu{bottom:calc(100% + 60px)}
+body:has(#qm-menu) #qm-flurry-bar{pointer-events:auto}
+#qm-alerts{position:fixed;top:19%;right:clamp(12px,24vw,400px);z-index:90;width:min(320px,64vw);display:grid;gap:8px;pointer-events:none}
+.qm-alert{height:auto;padding:12px;text-align:left;pointer-events:auto;white-space:normal}
+dialog.qm{margin:auto;width:min(455px,95vw);padding:0;max-height:90vh;overflow:auto}
+dialog.qm::backdrop{background:#06090c77}
+.qm header,.qm-item,.qm button.qm-row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.qm header{padding:18px 20px;border-bottom:1px solid #99805f61}
+.qm h2{font:24px Georgia;margin:4px 0;border:0;color:inherit}
+.qm small{display:block;font:13px/1.4 system-ui;opacity:.84}
+.qm header small{letter-spacing:.14em}
+.qm-body,.qm label{display:grid;gap:10px}
+.qm-body{padding:18px}
+.qm label{gap:4px;font-size:14px}
+.qm :is(button,select,input:not([type=checkbox])){background:var(--dui-input-background,#243d42);color:var(--dui-input-text-color,#fff);border:1px solid var(--dui-input-border-color,#647478);width:100%;height:auto;min-height:34px;border-radius:5px;padding:6px 9px;font:14px system-ui;white-space:normal}
+.qm header button,.qm-item button{width:auto}
+.qm button.qm-row{justify-content:flex-start;text-align:left;padding:12px;font-weight:650}
+.qm button.qm-row i{width:26px;text-align:center;font-size:18px}
+.qm button.qm-main{color:#271b16;background:#edc48b;font-weight:bold}
+.qm button:hover,#qm-menu:hover,.qm-alert:hover{outline:1px solid var(--color-primary-1,#fdcf89);cursor:pointer}
+.qm-item{padding:8px 0;border-bottom:1px solid #988c7861}
+.qm-item input[type=number]{max-width:70px}
+.qm-item b{flex:1;overflow-wrap:anywhere}
+/* Keep the header and compact action controls readable in both locales. */
+dialog.qm > header > div{flex:1;min-width:0}
+dialog.qm > header > button{flex:0 0 34px;width:34px;min-width:34px;padding:0;font-size:18px}
+dialog.qm .qm-item > button{width:auto;flex:0 1 auto}
+dialog.qm .qm-item > input[type=number]{max-width:70px}
+dialog.qm .qm-body select{min-width:0;max-width:100%}
+dialog.qm .qm-row span{min-width:0;overflow-wrap:anywhere}

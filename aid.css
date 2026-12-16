@@ -1,0 +1,18 @@
+dialog.qm-aid-panel{margin:auto;background:#18262c;color:#f6eee1;padding:24px;width:min(440px,94vw);max-height:92vh;overflow:auto;border:1px solid #c7a973;border-radius:10px;box-shadow:0 16px 68px #0009;font:15px system-ui}
+.qm-aid-panel::backdrop{background:#0006}
+.qm-aid-panel form,.qm-aid-panel label,.qm-aid-card{display:grid;gap:7px}
+.qm-aid-panel form{gap:14px}
+.qm-aid-panel header,.qm-aid-panel footer{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.qm-aid-panel header{font:23px Georgia;color:#f5cd90}
+.qm-aid-panel :is(input,select,button),.qm-aid-card button{width:100%;height:36px;background:#253b42;border:1px solid #657477;color:white;border-radius:5px;padding:4px 8px;font:14px system-ui}
+.qm-aid-panel header button{width:34px}
+.qm-aid-panel footer button:first-child,.qm-aid-card button[data-aa=roll],.qm-aid-card button[data-aa=use]{background:#e8c38a;color:#17242a;font-weight:600}
+.qm-aid-panel button:hover,.qm-aid-card button:hover{outline:1px solid #fff}
+.qm-aid-card{background:#192e34;color:#f9f2e3;padding:12px;border-radius:7px;overflow-wrap:anywhere}
+.qm-aid-card small,.qm-aid-card b{color:#ffda9d;letter-spacing:.04em}
+.qm-aid-card button{font-size:13px;height:auto;min-height:28px}
+#token-hud .qm-aid-hud {display:flex;align-items:center;justify-content:center;cursor:pointer}
+#token-hud[data-theme] .qm-aid-hud:hover {border-color:var(--color-primary-2,#e8c38a);box-shadow:0 0 6px var(--color-primary-3,#e8c38a)}
+dialog.qm-aid-panel.qm-aid-dorako,[data-theme] .qm-aid-card {background:var(--app-background,#192e34);color:var(--text-color-2,#f9f2e3);border:1px solid var(--color-primary-2,#c7a973)}
+.qm-aid-dorako header,[data-theme] .qm-aid-card :is(small,b){color:var(--color-secondary-1,currentColor)}
+.qm-aid-dorako :is(input,select){background:var(--dui-input-background,#253b42);color:var(--dui-input-text-color,#fff);border-color:var(--dui-input-border-color,#657477)}

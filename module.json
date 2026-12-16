@@ -1,0 +1,26 @@
+{
+  "id": "qol-mj",
+  "title": "QOL MJ • Pathfinder 2e",
+  "version": "1.3.0",
+  "description": "Réactions, repos, Se souvenir, Aider et Déluge de coups. / Reactions, rest, Recall Knowledge, Aid and Flurry of Blows. FR · EN",
+  "compatibility": {
+    "minimum": "13",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system"
+      }
+    ]
+  },
+  "esmodules": [
+    "main.js"
+  ],
+  "styles": [
+    "aid.css",
+    "flurry.css",
+    "main.css"
+  ]
+}

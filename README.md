@@ -1,0 +1,59 @@
+# QOL MJ 1.3.0 · Pathfinder 2e
+
+[English guide](README-EN.md)
+
+## Réglages imposés par le MJ
+
+Une seule installation sur le serveur suffit. Après activation dans le monde, Foundry charge le module chez chaque joueur. Dans **Configurer les paramètres**, le MJ choisit les réglages du monde. Ils s’appliquent aussi aux absents à leur prochaine connexion. Accepte le rechargement des clients proposé par Foundry, notamment pour un changement d’interface. Les joueurs avec les permissions habituelles ne disposent pas de réglages locaux pour contourner ces choix.
+
+Dans **Langue de l’interface / Interface language**, laisse **Automatique** pour suivre la langue Foundry de chaque lecteur, ou choisis **Français** ou **English** pour l’imposer à toute la table. Le choix est indépendant pour chaque module. Le mode automatique utilise le français pour les locales francophones et l’anglais pour les autres. Les noms, questions, données et dialogues natifs de PF2e gardent leur propre langue. Certains anciens messages et textes d’erreur enregistrés restent dans leur langue initiale.
+
+Le module utilise les [paramètres de monde Foundry](https://foundryvtt.com/api/v14/classes/foundry.helpers.ClientSettings.html). [Force Client Settings](https://foundryvtt.com/packages/force-client-settings) peut rester installé pour le reste de la table. Aucun cadenas supplémentaire n’est nécessaire ici. Les anciennes préférences de navigateur sont ignorées. Les réglages du monde dont la clé est conservée restent actifs. Aucun réglage de Foundry, PF2e ou d’un autre module n’est modifié.
+
+
+## Installation et passage depuis les modules séparés
+
+1. Extraire le dossier qol-mj dans Data/modules. Vérifier que le fichier se trouve dans Data/modules/qol-mj/module.json.
+2. Redémarrer Foundry. Entre deux rencontres, terminer les aides en attente et désactiver Coup de main (aid-assist) et Déluge de coups (monk-flurry). Les réglages, cartes et recharges des versions indépendantes ne sont pas migrés.
+3. Activer QOL MJ. Dorako UI est facultatif. Les réglages du monde permettent de désactiver séparément chacun des cinq outils, de régler le DD d’Aider et les jets de dégâts automatiques.
+4. Ouvrir QOL MJ via le dé à vingt faces des outils de token. En affichage automatique, Argon ou PF2e HUD masquent les boutons au-dessus des macros. Le réglage du monde **Affichage pour toute la table** permet aussi de forcer les modes compact ou complet. Les réglages du Déluge restent accessibles dans le panneau. Aucune touche à mémoriser. Une macro Script facultative peut appeler game.modules.get("qol-mj").api.open().
+
+## Réactions
+
+En combat, les joueurs reçoivent des suggestions pour leurs personnages et le MJ pour les PNJ sans propriétaire joueur. Le module observe les déplacements depuis une case à portée sur grille carrée et les cartes PF2e publiques compatibles. Il suggère notamment Frappe réactive, Immobilisation (Stand Still), Esquive agile, Riposte opportune, Blocage au bouclier et certaines réactions de champion. Les déclencheurs dépendent des identifiants des capacités et des informations figurant dans le chat. Une alerte ouvre le choix, elle ne suspend pas le tour. Le bouton Lire ouvre la fiche de la capacité.
+
+Vérifier la portée, les obstacles, le type de mouvement, les déclencheurs et les ressources. Les Pas, téléportations et mouvements forcés peuvent produire une suggestion indue. La Frappe de réaction utilise la première variante sans pénalité. Un déplacement déjà terminé peut nécessiter de replacer le token. Les autres réactions sont annoncées dans le chat, leurs effets sont manuels. Le marqueur suit une réaction par tour de personnage et peut être rétabli pour les exceptions. Les réactions utilisées hors module ne sont pas décomptées automatiquement.
+
+## Repos et récupération
+
+Ouvrir le panneau avec le soigneur ou l’artisan, puis lancer Soigner les blessures ou Réparer via PF2e. Résoudre les jets et appliquer leurs résultats dans le chat. Le MJ peut cocher les patients traités même en cas d’échec, choisir le délai de soins et indiquer les points à récupérer pour chaque PJ de la scène. En général, une Refocalisation rend un point. Les champs sont à zéro pour éviter les doubles gains. Les PJ peuvent également mettre à jour leur propre focalisation, se coordonner avec le MJ. Valider une seule fois par tranche de dix minutes, hors combat. Le délai d’immunité est un rappel interne basé sur le temps du monde. Les soins prolongés, Médecine de guerre et les conditions des dons se vérifient à la table.
+
+## Se souvenir
+
+Cibler un PNJ, choisir le personnage qui pose la question et envoyer une demande privée. Le MJ ouvre la demande dans le chat ou lance directement le jet pour un personnage. PF2e fournit les DD selon le niveau, la rareté et les savoirs. Les étoiles désignent les compétences suggérées. Le MJ peut adapter le DD. Le nombre de tentatives utilise l’historique chargé pour le même couple personnage et créature. Le jet aveugle et le résumé sont destinés aux MJ. Le MJ communique la réponse de son choix et décide des tentatives après un échec. Le module ne génère pas de fausses informations automatiquement.
+
+## Aider
+
+Utiliser le panneau ou la poignée de main du HUD (clic droit sur le token). Choisir un allié, une compétence, une description et le DD. Les cartes sont publiques. Préparer puis Réagir au moment du jet ou passer directement à la réaction. Le début du tour de l’allié rappelle une aide préparée à son auteur. La résolution via QOL MJ marque la réaction. L’allié peut lancer une compétence ou une Frappe depuis la carte avec le modificateur de circonstance. Pour une attaque, cibler d’abord l’adversaire et choisir la variante de pénalité. Les dons, relances, jets privés et résultats spéciaux restent soumis à l’arbitrage du MJ. Fermer les cartes expirées. La protection contre la réutilisation dépend du chat chargé. Éviter les clics simultanés du MJ et du joueur.
+
+## Déluge de coups
+
+Le joueur cible un ou deux adversaires. Sur sa fiche PF2e, dans les actions, il clique sur **2 Frappes** à côté du Déluge. Le menu QOL MJ fonctionne aussi. Si plusieurs Frappes sont possibles, il choisit la première, la seconde et le nombre d’attaques déjà faites. Le système effectue deux jets avec les paliers successifs de pénalité. Un avertissement indique une cible absente, le mauvais tour ou un pouvoir indisponible.
+
+Le réglage **Déluge depuis le HUD ou une carte d’action** est activé par défaut. Une carte publique de la capacité émise par le joueur depuis un HUD ou une macro déclenche les Frappes si une cible est déjà désignée. La bulle de partage de la ligne d’action sur la fiche publie une carte avec un bouton. Elle ne lance pas les dés à elle seule. Si un autre module fournit déjà une macro qui réalise les Frappes, désactive le lancement automatique depuis les cartes. Une macro personnalisée qui ne publie aucune carte compatible nécessite le bouton de la fiche ou le menu QOL MJ. Ne relance pas le Déluge après une première Frappe interrompue sans vérifier le chat.
+
+Le bouton direct utilise le personnage attribué au joueur. Le MJ sélectionne le token du moine. Le menu QOL MJ conserve ce même comportement pour Déluge. Le personnage doit avoir la capacité de classe du moine, le don Monk’s Flurry ou un don d’archétype lié à l’action dans PF2e. La dédicace seule ne suffit pas. Cibler un ou deux ennemis puis lancer le Déluge. Les réglages permettent de choisir les deux Frappes à mains nues et la pénalité initiale. Le compteur utilise les attaques reçues dans le chat ce tour, vérifier après rechargement. Le module mémorise les choix de Frappes pour la session.
+
+Les dégâts ordinaires sont regroupés par type pour deux réussites sur une même cible. Appliquer une seule fois. Les dégâts complexes, résistances conditionnelles, relances, dons annexes et PV restent à vérifier par le MJ. Le don d’archétype Monk’s Flurry utilise la recharge de 1d4 rounds en combat. La classe de moine conserve une utilisation par tour. Les fioritures concurrentes et les coûts d’actions restent à gérer manuellement.
+
+## Vérification avant la partie
+
+Conçu pour Foundry 13 et 14 avec PF2e. Tests en simulation Chromium. Faire une répétition sur une scène de test avec un MJ et un joueur avant la première utilisation. Éviter les automatismes redondants des autres modules.
+
+## Pour les utilisateurs des versions 1.1 et 1.2
+
+Remplacer le dossier qol-mj hors partie et redémarrer Foundry. Garder Automated Action Tracker désactivé. Le suivi local des réactions est activé par défaut, mais une préférence enregistrée en 1.1 est conservée. Vérifier le réglage Suivre une réaction par tour. Aucune modification des autres modules.
+
+Un effet PF2e Aider actif bloque le jet aidé de la carte pour éviter le cumul. Utiliser alors la fiche et clôturer la carte. Une immunité PF2e active rend indisponible la case de rappel du patient. Si le temps ou les points de focalisation ont changé entre l’ouverture et la validation, rouvrir le panneau.
+
+Le fichier COMPATIBILITE.md décrit les protections et les limites.

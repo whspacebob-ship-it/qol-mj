@@ -1,0 +1,26 @@
+#qm-flurry-bar,dialog.qm-flurry-setup{background:var(--app-background,#231d1c);color:var(--text-color-2,#fff0dc);border:1px solid var(--color-primary-2,#b98b51);box-shadow:0 6px 20px #0009;border-radius:8px;font:15px system-ui}
+#qm-flurry-bar{position:fixed;bottom:125px;left:50%;transform:translateX(-50%);z-index:79;display:flex;padding:4px;gap:4px;pointer-events:auto}
+#qm-flurry-bar button,.qm-flurry-setup button,.qm-flurry-setup select{width:auto;white-space:nowrap;height:34px;border:1px solid #8d6844;border-radius:5px;color:#fff3df;background:#392624;padding:4px 12px;cursor:pointer}
+#qm-flurry-bar button:first-child,.qm-flurry-setup button:first-of-type{color:#301c17;background:#eabe81;font-weight:700}
+#qm-flurry-bar button:hover,.qm-flurry-setup button:hover{outline:1px solid #ffe6a8}
+#qm-flurry-bar button:disabled{opacity:.65;cursor:default}
+dialog.qm-flurry-setup{margin:auto;padding:20px;width:min(410px,94vw)}
+.qm-flurry-setup::backdrop{background:#0006}
+.qm-flurry-setup form,.qm-flurry-setup label{display:grid;gap:9px}
+.qm-flurry-setup select{width:100%}
+#hotbar:has(> #qm-flurry-bar){overflow:visible}
+#hotbar > #qm-flurry-bar.mf-docked{position:absolute;top:auto;bottom:calc(100% + 8px);left:50%;width:max-content;height:auto;flex:none;gap:4px}
+#hotbar[data-theme] > #qm-flurry-bar,#qm-flurry-bar[data-theme],dialog.qm-flurry-setup[data-theme]{
+ background:var(--app-background,#231d1c);border-color:var(--color-primary-2,#b98b51);border-radius:var(--border-radius,8px);color:var(--text-color-2,#fff0dc)}
+#qm-flurry-bar[data-theme] button,.qm-flurry-setup[data-theme] button,.qm-flurry-setup[data-theme] select{
+ background:var(--dui-input-background,#392624);color:var(--dui-input-text-color,#fff3df);border-color:var(--color-primary-2,#b98b51);border-radius:var(--border-radius,5px)}
+#qm-flurry-bar[data-theme] button:hover,.qm-flurry-setup[data-theme] button:hover{outline-color:var(--color-primary-1,#eabe81);box-shadow:0 0 6px var(--color-primary-3,#eabe81)}
+button.qm-flurry-launch{
+ cursor:pointer;font:600 13px/1.3 var(--font-primary,system-ui);width:auto;min-height:26px;height:auto;
+ border-radius:5px;border:1px solid var(--color-primary-2,#a58452);padding:3px 7px;
+ background:var(--dui-input-background,#283c3e);color:var(--dui-input-text-color,#ffdfa8);
+ white-space:normal;pointer-events:auto
+}
+li.action .button-group:has(.qm-flurry-launch){display:flex;align-items:center;flex-shrink:0}
+.message-content button.qm-flurry-launch{width:100%;margin-block-start:6px}
+button.qm-flurry-launch:hover{outline:1px solid var(--color-primary-1,#efc680)}
