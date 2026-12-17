@@ -1,4 +1,4 @@
-# QOL MJ 1.4.2 · PF2e
+# QOL MJ 1.4.3 · PF2e
 
 ## Installation and GM settings
 
@@ -19,7 +19,7 @@
 
 Use the die icon in token controls. Automatic layout uses token tools alone with PF2e HUD or Argon. The GM can require compact or full layout in all browsers.
 
-- **Aid** lets you choose an ally, skill and task. Prepare, react on the card, and have the ally roll once with the circumstance modifier. The GM can adjust the DC or result. Resolve private checks and special abilities manually.
+- **Aid** lets you choose a visible creature in the helper’s PF2e alliance, a skill and a task. Prepare, react on the card, and have the ally roll once with the circumstance modifier. The GM can adjust the DC or result. Resolve private checks and special abilities manually.
 - **Reactions** suggests opportunities based on movement and public messages. Check requirements and timing before using one. Reads explicit reaction use in chat and supported action counters. Mark anything without a detectable signal manually.
 - **Rest and recovery** opens the native Treat Wounds and Repair actions. The GM records treated characters, Focus Points and ten minutes of time. Avoid advancing time twice through a separate camping tool.
 - **Recall Knowledge** lets a player target an NPC and submit a question. The GM adjusts the DC, rolls privately, then shares the appropriate information.

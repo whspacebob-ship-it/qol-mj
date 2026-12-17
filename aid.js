@@ -22,6 +22,12 @@ const warn=s=>ui.notifications.warn(s);
 const data=m=>m.getFlag(ID,"aid");
 const token=id=>canvas.tokens.get(id);
 const valid=t=>t?.actor && ["character","npc"].includes(t.actor.type);
+const allied=(helper,target)=>{
+ if(!valid(helper)||!valid(target)||helper.id===target.id)return false;
+ const alliance=helper.actor.alliance;
+ return alliance!=null&&alliance===target.actor.alliance;
+};
+const availableAlly=(helper,target)=>allied(helper,target)&&target.isVisible;
 function choices(a,attacks=false){
  let html="";
  for(const [key,s] of Object.entries(a.skills??{})){
@@ -74,8 +80,8 @@ async function open(source){
  const selected=source?[source]:canvas.tokens.controlled;
  if(selected.length!==1||!valid(selected[0])||!selected[0].actor.isOwner)return warn(tr("Sélectionne un seul PJ ou PNJ que tu contrôles.","Select a single PC or NPC you control."));
  const h=selected[0],a=h.actor, scene=canvas.scene.id;
- const targets=canvas.tokens.placeables.filter(t=>valid(t)&&t!==h&&t.isVisible);
- if(!targets.length)return warn(tr("Aucun autre personnage visible sur la scène.","No other characters are visible on the scene."));
+ const targets=canvas.tokens.placeables.filter(t=>availableAlly(h,t));
+ if(!targets.length)return warn(tr("Aucun allié visible sur cette scène.","No allies are visible on this scene."));
  const allies=targets.map(t=>option(t.id,t.name,game.user.targets.has(t))).join("");
  const f=await form(tr("Aider","Aid")+" · "+h.name,`
  <label>${tr("Allié","Ally")}<select name="ally" required><option value="">${tr("Choisir…","Choose…")}</option>${allies}</select></label>
@@ -85,7 +91,7 @@ async function open(source){
  <p>${tr("Préparer coûte généralement 1 action. Réagis lorsque l’allié va lancer son jet. La carte est publique.","Preparing to Aid usually costs 1 action. Use your reaction when your ally is about to roll. This card is public.")}</p>`,[["prepare",tr("Préparer","Prepare")],["roll",tr("Réagir maintenant","React now")]]);
  if(!f||scene!==canvas.scene.id)return;
  const target=token(f.ally),stat=a.getStatistic(f.skill);
- if(!valid(target)||!stat)return warn(tr("Cible ou compétence indisponible.","Target or skill unavailable."));
+ if(!availableAlly(h,target)||!stat)return warn(tr("Allié ou compétence indisponible.","Ally or skill unavailable."));
  const p={scene,helper:h.id,ally:target.id,from:h.name,to:target.name,skill:f.skill,label:stat.label??f.skill,note:f.note,dc:Number(f.dc),phase:"ready"};
  const msg=await chatClass().create({speaker:chatClass().getSpeaker({token:h.document}),content:card(p),flags:{[ID]:{aid:p}}});
  if(msg&&f.action==="roll")await handle(msg,"roll");
@@ -102,6 +108,7 @@ async function handle(m,action){
  const gm=game.user.isGM;
  if(action==="close"&&(gm||m.isAuthor))return await update(m,{...p,phase:"closed"});
  if(!valid(h)||!valid(t))return warn(tr("L’un des tokens a quitté la scène.","One of the tokens has left the scene."));
+ if(!allied(h,t))return warn(tr("Ces personnages ne sont plus alliés.","These characters are no longer allies."));
  if(used(m))return warn(tr("Cette aide a déjà été utilisée.","This Aid has already been used."));
  if(action==="edit"&&gm){
   const f=await form(tr("Arbitrage MJ","GM ruling"),dcField(p.dc)+`
@@ -201,7 +208,7 @@ Hooks.on("updateCombat",combat=>{
   const p=data(m);
   if(!m.isAuthor||p?.phase!=="ready"||p.scene!==canvas.scene.id||p.ally!==combat.combatant?.tokenId)continue;
   const t=token(p.helper),key=[m.id,combat.id,combat.round,combat.turn].join(".");
-  if(!t?.actor?.isOwner||spentReaction(t)||reminders.has(key))continue;
+  if(!t?.actor?.isOwner||!allied(t,token(p.ally))||spentReaction(t)||reminders.has(key))continue;
   reminders.add(key);
   let box=document.getElementById("qm-alerts");
   if(!box){box=document.createElement("div");box.id="qm-alerts";document.body.append(box)}

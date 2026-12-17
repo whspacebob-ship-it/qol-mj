@@ -1,4 +1,4 @@
-# QOL MJ 1.4.2 · Pathfinder 2e
+# QOL MJ 1.4.3 · Pathfinder 2e
 
 [English guide](README-EN.md)
 
@@ -33,6 +33,8 @@ Ouvrir le panneau avec le soigneur ou l’artisan, puis lancer Soigner les bless
 Cibler un PNJ, choisir le personnage qui pose la question et envoyer une demande privée. Le MJ ouvre la demande dans le chat ou lance directement le jet pour un personnage. PF2e fournit les DD selon le niveau, la rareté et les savoirs. Les étoiles désignent les compétences suggérées. Le MJ peut adapter le DD. Le nombre de tentatives utilise l’historique chargé pour le même couple personnage et créature. Le jet secret et le résumé sont destinés aux MJ. Le MJ communique la réponse de son choix et décide des tentatives après un échec. Le module ne génère pas de fausses informations automatiquement.
 
 ## Aider
+
+La liste propose les pions visibles de la même alliance PF2e que le personnage qui aide. Une créature neutre est exclue. Si l’alliance change, une aide préparée ne peut plus être résolue tant que les personnages ne sont pas alliés.
 
 Utiliser le panneau ou la poignée de main du HUD (clic droit sur le token). Choisir un allié, une compétence, une description et le DD. Les cartes sont publiques. Préparer puis Réagir au moment du jet ou passer directement à la réaction. Le début du tour de l’allié rappelle une aide préparée à son auteur. La résolution via QOL MJ marque la réaction. L’allié peut lancer une compétence ou une Frappe depuis la carte avec le modificateur de circonstance. Pour une attaque, cibler d’abord l’adversaire et choisir la variante de pénalité. Les dons, relances, jets privés et résultats spéciaux restent soumis à l’arbitrage du MJ. Fermer les cartes expirées. La protection contre la réutilisation dépend du chat chargé. Éviter les clics simultanés du MJ et du joueur.
 
