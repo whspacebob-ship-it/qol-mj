@@ -1,3 +1,5 @@
+import {downtimeUI} from "./downtime-ui.js";
+import {registerDowntime} from "./downtime.js";
 import {wands} from "./wands.js";
 import {hexTravel} from "./hex-travel.js";
 import {shops} from "./shop.js";
@@ -13,6 +15,7 @@ const api=()=>game.modules.get(ID).api;
 function actions(){
  return {
   hexTravel:["map",tr("Hexploration","Hexploration"),tr("Avancer le temps sur la carte de voyage","Advance time on the travel map"),hexTravel],
+  downtime:["hourglass-half",tr("Temps libre","Downtime"),tr("Apprendre un sort et réentraîner un don","Learn a spell and retrain a feat"),downtimeUI],
   wands:["wand-sparkles",tr("Baguettes","Wands"),tr("Charges et surcharges des baguettes","Wand charges and overcharges"),wands],
   shops:["store",tr("Boutiques","Shops"),tr("Stock, achats et ventes","Inventory, purchases and sales"),shops],
   reactions:["bolt",tr("Réactions","Reactions"),tr("Vérifier un déclencheur ou suivre la réaction du tour","Check a trigger or track this turn’s reaction"),reactions],
@@ -35,7 +38,7 @@ function open(){
   if(cfg)cfg.onclick=()=>{d.close();run(()=>api().flurry.configure())};
   for(const b of d.querySelectorAll("[data-qm]"))b.onclick=()=>run(()=>{
    const t=list().find(t=>t.id===d.querySelector("select").value),k=b.dataset.qm;
-   if(!t&&k!=="hexTravel"&&k!=="shops"&&k!=="wands"&&k!=="flurry"&&!(game.user.isGM&&k==="rest"))return warn(tr("Choisis un personnage.","Choose a character."));
+   if(!t&&k!=="hexTravel"&&k!=="downtime"&&k!=="shops"&&k!=="wands"&&k!=="flurry"&&!(game.user.isGM&&k==="rest"))return warn(tr("Choisis un personnage.","Choose a character."));
    d.close();return available[k][3](t);
   });
  });
@@ -54,7 +57,9 @@ Hooks.once("init",()=>{
   }
  });
  game.settings.register(ID,"localReactions",{scope:"world",restricted:true,config:true,name:tr("Suivre les réactions dans QOL MJ","Track reactions in QOL MJ"),hint:tr("Lit les usages explicites du chat et les compteurs compatibles. Signale les autres réactions à la main.","Read explicit chat use and compatible trackers. Mark other reactions manually."),type:Boolean,default:true});
- (game.modules.get(ID).api??={}).open=open;
+ const publicAPI=(game.modules.get(ID).api??={});
+ publicAPI.open=open;
+ registerDowntime(publicAPI);
 });
 function dock(){
  document.getElementById("qm-menu")?.remove();

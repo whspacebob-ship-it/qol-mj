@@ -56,3 +56,11 @@ If you also use Kingdom Building, Camping & Weather, its manual **+1 hexploratio
 Use the button next to the wand on the sheet or choose **Quick actions → Wands**. A regular cast spends the charge through PF2e. At zero charges, **Overcharge** casts the spell and then rolls a DC 10 flat check with the caster’s Foundry dice settings. Success breaks the wand and it can be repaired. QOL MJ uses the standard thin wood values when the wand has no HP configured. Failure removes the wand from inventory and posts the result in chat.
 
 A second overcharge on the same in-game date destroys the wand without casting the spell, even after repair. PF2e’s native rest recharges wands. Use **Resume overcharge** if the roll is interrupted. Split stacks so each wand has its own tracking.
+
+### Downtime
+
+In **Quick actions → Downtime**, the GM can schedule Learn a Spell and feat retraining. Actor owners can view their projects and private cards. Select one activity per character, record elapsed hours or days and choose whether to advance world time. Uncheck the world clock option if time was already recorded elsewhere.
+
+- **Learn a Spell**. Enter the spell UUID, choose a spellbook or repertoire, set the DC and confirm access to a source. The module tracks the standard cost and one hour per rank. Once study is complete, the GM rolls a native PF2e check from the dashboard. Materials and spell acquisition follow the degree of success, and a failed attempt locks that spell until the next level.
+- **Retrain a feat**. The GM confirms original-level prerequisites and optional fees. After seven days, resolve the project to pay any fee. Replace the feat through PF2e Toolbelt’s **Retrain Feats Button** or on the sheet, then confirm the replacement in QOL MJ.
+- **Parallel crafting**. If Crafting QOL 1.1.0 or later is active, its projects are also selectable here. Use whole days when any crafting project is selected. The world clock advances once for the entire selection.

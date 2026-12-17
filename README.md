@@ -92,3 +92,11 @@ Si tu utilises aussi le module Kingdom Building, Camping & Weather, le bouton ma
 Sur la fiche, utilise le bouton ajouté à côté de la baguette, ou ouvre **Actions rapides → Baguettes**. Le lancer normal consomme la charge via PF2e. À zéro charge, **Surcharger** lance le sort puis un jet nu DD 10 avec le réglage de dés Foundry de la personne qui lance. En cas de réussite, la baguette est brisée et peut être réparée. Si ses PV n’étaient pas renseignés, QOL MJ applique les valeurs d’une baguette en bois mince. En cas d’échec, elle est retirée de l’inventaire et le résultat est annoncé dans le chat.
 
 Une seconde surcharge le même jour en jeu détruit la baguette sans lancer le sort, même après réparation. Le repos natif recharge les baguettes. Si le jet est interrompu, utilise **Reprendre la surcharge**. Sépare les baguettes empilées pour que chaque objet conserve son propre suivi.
+
+### Temps libre
+
+Dans **Actions rapides → Temps libre**, le MJ crée un apprentissage ou un réentraînement. Les propriétaires des personnages peuvent lire le suivi et ses cartes privées. Pour comptabiliser plusieurs activités en parallèle, coche une activité par personnage, indique les heures ou jours écoulés et choisis si Foundry doit avancer l’horloge. Décoche l’option si le temps a déjà été compté ailleurs.
+
+- **Apprendre un sort**. Indique l’UUID du sort, le grimoire ou répertoire, le DD et confirme l’accès à la source. Le module propose le coût et une heure par rang. Quand l’étude est terminée, le MJ lance le jet PF2e dans le tableau. Le module déduit les matériaux selon le degré et ajoute le sort en cas de réussite. Après un échec, il attend un gain de niveau pour le même sort.
+- **Réentraîner un don**. Le MJ vérifie les prérequis au niveau d’origine et saisit les frais éventuels. Après sept jours, valide l’activité pour appliquer les frais. Remplace ensuite le don sur la fiche, avec **PF2e Toolbelt → Retrain Feats Button** ou manuellement, puis confirme le remplacement dans le tableau.
+- **Artisanat en parallèle**. Avec Crafting QOL 1.1.0 ou ultérieur actif, les projets de fabrication figurent également dans ce tableau. Si un projet de fabrication est coché, sélectionne des jours entiers. L’horloge avance une fois pour toute la sélection.
