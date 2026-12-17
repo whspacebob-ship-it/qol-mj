@@ -32,3 +32,7 @@ dialog.qm .qm-item > button{width:auto;flex:0 1 auto}
 dialog.qm .qm-item > input[type=number]{max-width:70px}
 dialog.qm .qm-body select{min-width:0;max-width:100%}
 dialog.qm .qm-row span{min-width:0;overflow-wrap:anywhere}
+.qm-flight-hud{display:flex;align-items:center;justify-content:center}
+.qm .qm-flight-summary,.qm .qm-flight-reading{padding:9px 12px;border:1px solid #647478;border-radius:5px}
+.qm .qm-flight-reading:empty{display:none}
+.qm .qm-flight-buttons{display:flex;gap:8px}

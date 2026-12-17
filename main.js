@@ -5,6 +5,7 @@ import "./flurry.js";
 import {reactions} from "./reactions.js";
 import {rest} from "./rest.js";
 import {recall} from "./recall.js";
+import {flight} from "./flight.js";
 const api=()=>game.modules.get(ID).api;
 function actions(){
  return {
@@ -12,6 +13,7 @@ function actions(){
   rest:["campground",tr("Repos et récupération","Rest and recovery"),tr("Soins, réparation, focalisation et temps de jeu","Treat Wounds, Repair, Refocus and advance time"),rest],
   recall:["book-open",tr("Se souvenir","Recall Knowledge"),tr("Demander ou résoudre un jet secret","Request or resolve a secret check"),recall],
   aid:["handshake",tr("Aider","Aid"),tr("Préparer une aide ou utiliser sa réaction","Prepare to Aid or use your reaction"),t=>api().aid.open(t)],
+  flight:["feather-pointed",tr("Vol","Flight"),tr("Gérer l’altitude et vérifier la portée","Set elevation and check range"),flight],
   flurry:["hand-fist",tr("Déluge de coups","Flurry of Blows"),tr("Deux Frappes avec pénalité d’attaques multiples","Make two Strikes with the multiple attack penalty"),()=>api().flurry.open()]
  };
 }

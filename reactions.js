@@ -1,3 +1,4 @@
+import {confirmFlightReach} from "./flight.js";
 import {enabled,list,esc,run,warn,spentReaction,markReaction,panel,option} from "./shared.js";
 import {tr} from "./i18n.js";
 const types={
@@ -103,7 +104,8 @@ export function reactions(t,x,subset){
   if(types[i.slug]==="move"){
    const strike=strikes[d.querySelector("select").value];
    if(!strike||!target||target===t)return warn(tr("Choisis une cible et une Frappe de mêlée.","Choose a target and a melee Strike."));
-   d.close();if(!await strike.variants[0].roll({target,options:["action:"+i.slug,"qol-mj:reaction"]}))return;
+   d.close();if(!await confirmFlightReach(t,target,strike))return;
+   if(!await strike.variants[0].roll({target,options:["action:"+i.slug,"qol-mj:reaction"]}))return;
   }else{d.close();await i.toMessage()}
   await markReaction(t);
  });

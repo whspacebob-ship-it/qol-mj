@@ -1,4 +1,4 @@
-# QOL MJ 1.3.1 · Pathfinder 2e
+# QOL MJ 1.4.0 · Pathfinder 2e
 
 [English guide](README-EN.md)
 
@@ -59,3 +59,9 @@ Un effet PF2e Aider actif bloque le jet aidé de la carte pour éviter le cumul.
 Le fichier COMPATIBILITE.md décrit les protections et les limites.
 
 Le jet de Se souvenir lancé par le MJ suit son mode de dés et reste réservé aux MJ. Les Frappes et tests natifs de PF2e suivent le mode de la personne qui les lance.
+
+## Vol
+
+Un PJ ou PNJ contrôlé avec une vitesse de vol active reçoit le bouton **Vol** dans son HUD. Le menu QOL MJ permet aussi d’ouvrir le panneau pour vérifier les distances. Cible un pion visible pour consulter la distance et l’écart d’altitude, puis sélectionne une Frappe pour estimer sa portée. **Décoller** mémorise le point de départ et règle l’élévation native du pion. **Atterrir** revient à l’altitude de départ. Le repère animé respecte le réglage de réduction des animations du navigateur.
+
+PF2e calcule déjà la distance et applique les incréments et pénalités de portée des Frappes. QOL MJ utilise la mesure du système et ajoute une confirmation hors d’allonge quand les altitudes diffèrent pour le Déluge de coups et les Frappes de réaction lancées depuis QOL MJ. Le panneau d’altitude ne dépense pas les actions de vol et ne décompte pas la vitesse de déplacement par tour.

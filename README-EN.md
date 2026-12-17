@@ -1,4 +1,4 @@
-# QOL MJ 1.3.1 · PF2e
+# QOL MJ 1.4.0 · PF2e
 
 ## Installation and GM settings
 
@@ -27,3 +27,9 @@ Use the die icon in token controls. Automatic layout uses token tools alone with
 Test on a copy of the world with one GM and one player. Chromium tests used simulated Foundry and PF2e APIs.
 
 Recall Knowledge follows the GM’s Foundry dice setting and stays private to GMs. Native PF2e Strikes and checks follow the roller’s setting.
+
+## Flight
+
+Owned PCs and NPCs with an active Fly Speed get a **Flight** button in their token HUD. Open Flight from the QOL MJ menu to check distance and range. Target a visible token to see its distance and elevation difference. Pick a Strike for a range preview. **Take off** sets native token elevation and records the starting elevation. **Land** restores it. The animated marker respects the browser’s reduced motion preference.
+
+PF2e measures distance and handles ranged Strike increments and penalties. QOL MJ uses the system’s measurement and adds an out-of-reach confirmation for its Flurry of Blows and reaction Strikes when the elevations differ. The elevation controls do not spend Fly actions or track the movement allowance for the turn.
