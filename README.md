@@ -1,4 +1,4 @@
-# QOL MJ 1.4.0 · Pathfinder 2e
+# QOL MJ 1.4.1 · Pathfinder 2e
 
 [English guide](README-EN.md)
 
@@ -62,6 +62,6 @@ Le jet de Se souvenir lancé par le MJ suit son mode de dés et reste réservé 
 
 ## Vol
 
-Un PJ ou PNJ contrôlé avec une vitesse de vol active reçoit le bouton **Vol** dans son HUD. Le menu QOL MJ permet aussi d’ouvrir le panneau pour vérifier les distances. Cible un pion visible pour consulter la distance et l’écart d’altitude, puis sélectionne une Frappe pour estimer sa portée. **Décoller** mémorise le point de départ et règle l’élévation native du pion. **Atterrir** revient à l’altitude de départ. Le repère animé respecte le réglage de réduction des animations du navigateur.
+Un PJ ou PNJ contrôlé avec une vitesse de vol active reçoit le bouton **Vol** dans son HUD. **Décoller** mémorise le point de départ et règle l’élévation native du pion. **Atterrir** revient à l’altitude de départ. Le repère animé respecte le réglage de réduction des animations du navigateur.
 
-PF2e calcule déjà la distance et applique les incréments et pénalités de portée des Frappes. QOL MJ utilise la mesure du système et ajoute une confirmation hors d’allonge quand les altitudes diffèrent pour le Déluge de coups et les Frappes de réaction lancées depuis QOL MJ. Le panneau d’altitude ne dépense pas les actions de vol et ne décompte pas la vitesse de déplacement par tour.
+Lance les attaques depuis la fiche PF2e. Si une attaque ciblée est publiée dans le chat et que les pions sont à des altitudes différentes, QOL MJ affiche un avertissement sur le client qui a lancé le jet. PF2e gère le jet, la distance, la portée et ses modificateurs.

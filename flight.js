@@ -1,4 +1,4 @@
-import {ID, enabled, esc, option, panel, run, warn} from "./shared.js";
+import {ID, enabled, esc, panel, run, warn} from "./shared.js";
 import {tr} from "./i18n.js";
 
 const ground = token => token.document.getFlag(ID, "flight")?.ground;
@@ -13,50 +13,27 @@ const editable = token => token?.document?.isOwner && token.actor?.isOwner &&
 const canFly = token => editable(token) && flySpeed(token.actor) > 0;
 const sceneUnit = () => canvas.scene.grid.units ?? "";
 const length = value => Number.isFinite(value) ? value + (sceneUnit() ? " " + sceneUnit() : "") : "—";
-const strikeReach = (token, strike) => token.actor.getReach?.({action:"attack",weapon:strike?.item});
-
-function outOfReach(source, target, strike) {
- const reach = strikeReach(source,strike);
- if(!Number.isFinite(reach))return null;
- const distance = source.distanceTo?.(target,{reach});
- return Number.isFinite(distance)&&distance>reach ? {reach,distance} : null;
+function tokenFromUuid(uuid) {
+ if(typeof uuid!=="string")return null;
+ const token=canvas.tokens.get(uuid.split(".").at(-1));
+ return token?.document?.uuid===uuid?token:null;
 }
 
-export async function confirmFlightReach(source,target,strike) {
- if(!enabled("flight") || !source?.document || !target?.document ||
-    source.document.elevation===target.document.elevation || strike?.item?.isMelee===false)return true;
- const check=outOfReach(source,target,strike);
- if(!check)return true;
- const content="<p>"+esc(source.name)+" → "+esc(target.name)+"</p><p>"+
-  esc(tr("Distance "+length(check.distance)+" · allonge "+length(check.reach),
-    "Distance "+length(check.distance)+" · reach "+length(check.reach)))+"</p>";
- return foundry.applications.api.DialogV2.confirm({
-  window:{title:tr("Cible hors d’allonge","Target out of reach")},
-  content,yes:{label:tr("Lancer quand même","Roll anyway")},no:{label:tr("Annuler","Cancel")},rejectClose:false
- });
-}
-
-function readyStrikes(token) {
- return Array.from(token.actor.system?.actions??[]).filter(s=>s.item&&s.ready!==false&&s.variants?.length);
-}
-
-function rangeText(source,target,strike) {
- const distance=source.distanceTo?.(target);
- if(strike?.item?.isRanged){
-  const {increment,max}=strike.item.range??{};
-  if(Number.isFinite(max)&&distance>max)return tr("Hors de portée","Out of range")+" ("+length(max)+")";
-  if(Number.isFinite(increment)&&increment>0&&Number.isFinite(distance)){
-   return tr("Incrément estimé ","Estimated increment ")+Math.max(1,Math.ceil(distance/increment));
-  }
-  return Number.isFinite(max)?tr("Portée ","Range ")+length(max):"";
- }
- const reach=strikeReach(source,strike);
- if(!Number.isFinite(reach))return "";
- const meleeDistance=source.distanceTo?.(target,{reach});
- if(!Number.isFinite(meleeDistance))return "";
- return (meleeDistance>reach?tr("Hors d’allonge","Out of reach"):tr("À portée de mêlée","Within melee reach"))+
-  " · "+length(reach);
-}
+// Observe the native PF2e attack after it is posted. Leave the roll and its
+// range handling to the actor sheet and the system.
+Hooks.on("createChatMessage",(message,_options,userId)=>{
+ if(userId!==game.user.id||!enabled("flight")||!globalThis.canvas?.ready||
+    message.speaker?.scene!==canvas.scene?.id)return;
+ const context=message.flags?.pf2e?.context;
+ if(context?.type!=="attack-roll")return;
+ const source=tokenFromUuid(context.origin?.token)??canvas.tokens.get(message.speaker.token);
+ const target=tokenFromUuid(context.target?.token);
+ if(!source||!target||source===target||(!game.user.isGM&&(!target.isVisible||target.document.hidden)))return;
+ const difference=Math.abs(source.document.elevation-target.document.elevation);
+ if(!Number.isFinite(difference)||difference===0)return;
+ warn(esc(tr("Écart d’altitude de "+length(difference)+" entre "+source.name+" et "+target.name+".",
+  "Elevation difference of "+length(difference)+" between "+source.name+" and "+target.name+".")));
+});
 
 export function flight(token) {
  if(!enabled("flight")||!editable(token))return;
@@ -65,8 +42,6 @@ export function flight(token) {
  const altitude=token.document.elevation;
  const base=ground(token);
  const speed=flySpeed(token.actor);
- const targets=[...game.user.targets].filter(t=>t!==token&&t.actor&&t.isVisible&&!t.document.hidden);
- const strikes=readyStrikes(token);
  const controls=canFly(token)||Number.isFinite(base);
  panel(tr("Vol · ","Flight · ")+token.name,`
   <div class="qm-flight-summary"><b>${tr("Altitude","Elevation")} · ${esc(length(altitude))}</b>
@@ -77,30 +52,8 @@ export function flight(token) {
     <button type="button" data-step="1">+ ${esc(length(step))}</button></div>
    <button class="qm-main" data-flight="set">${Number.isFinite(base)?tr("Appliquer l’altitude","Set elevation"):tr("Décoller","Take off")}</button>
    ${Number.isFinite(base)?`<button data-flight="land">${tr("Atterrir","Land")} · ${esc(length(base))}</button>`:""}`:""}
-  <label>${tr("Cible","Target")}<select data-flight-target>${targets.length?targets.map(t=>option(t.id,t.name)).join(""):option("",tr("Cible un pion visible sur la carte","Target a visible token on the map"))}</select></label>
-  <label>${tr("Frappe sortante","Outgoing Strike")}<select data-flight-strike>${option("",tr("Allonge de base","Base reach"))}${strikes.map((s,i)=>option(i,s.label??s.item.name)).join("")}</select></label>
-  <div class="qm-flight-reading" aria-live="polite"></div>
-  <small>${tr("Distance calculée par PF2e. La portée affichée est indicative et le système applique ses modificateurs au jet.","Distance comes from PF2e. Range is a preview and the system applies its modifiers when rolling.")}</small>`,d=>{
+  <small>${tr("Lance les attaques depuis la fiche PF2e.","Roll attacks from the PF2e sheet.")}</small>`,d=>{
   const input=d.querySelector("[data-altitude]");
-  const select=d.querySelector("[data-flight-target]");
-  const strikeSelect=d.querySelector("[data-flight-strike]");
-  const details=d.querySelector(".qm-flight-reading");
-  function measure(){
-   const target=canvas.tokens.get(select.value);
-   if(!target?.isVisible||target.document.hidden){details.textContent="";return}
-   const distance=token.distanceTo?.(target);
-   const strike=strikeSelect.value===""?null:strikes[Number(strikeSelect.value)];
-   details.replaceChildren();
-   for(const line of [
-    tr("Distance PF2e ","PF2e distance ")+length(distance),
-    tr("Écart d’altitude ","Elevation difference ")+length(Math.abs(token.document.elevation-target.document.elevation)),
-    rangeText(token,target,strike),
-    (game.user.isGM||target.actor.isOwner)?tr("Allonge de base de la cible · ","Target’s base reach · ")+rangeText(target,token,null):""
-   ].filter(Boolean)){
-    const row=document.createElement("div");row.textContent=line;details.append(row);
-   }
-  }
-  measure();select.onchange=measure;strikeSelect.onchange=measure;
   for(const button of d.querySelectorAll("[data-step]"))button.onclick=()=>{input.value=Number(input.value)+step*Number(button.dataset.step)};
   for(const button of d.querySelectorAll("[data-flight]"))button.onclick=()=>run(async()=>{
    const current=canvas.scene===scene&&canvas.tokens.get(token.id);

@@ -1,4 +1,3 @@
-import {confirmFlightReach} from "./flight.js";
 import {chatClass,enabled,run} from "./shared.js";
 import {tr} from "./i18n.js";
 import {installFlurryLinks,fromSource,isFlurry} from "./flurry-links.js";
@@ -137,7 +136,6 @@ async function execute(t,ss,targets,start,onStrike){
   for(let i=0;i<2;i++){
    if(key!==turn(t))throw Error(tr("Le tour a changé.","The turn has changed."));
    const target=targets[i],s=ss[i],map=Math.min(2,start+i);
-   if(!await confirmFlightReach(t,target,s))break;
    let outcome;
    const roll=await s.variants[map].roll({...args(target,map),callback:(_,o)=>{outcome=o}});
    if(!roll)throw Error(tr("Jet annulé ou cible hors de portée.","Roll canceled or target out of reach."));
