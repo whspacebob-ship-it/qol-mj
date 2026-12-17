@@ -1,4 +1,4 @@
-# QOL MJ 1.4.3 · PF2e
+# QOL MJ 1.9.1 · PF2e
 
 ## Installation and GM settings
 
@@ -64,3 +64,7 @@ In **Quick actions → Downtime**, the GM can schedule Learn a Spell and feat re
 - **Learn a Spell**. Enter the spell UUID, choose a spellbook or repertoire, set the DC and confirm access to a source. The module tracks the standard cost and one hour per rank. Once study is complete, the GM rolls a native PF2e check from the dashboard. Materials and spell acquisition follow the degree of success, and a failed attempt locks that spell until the next level.
 - **Retrain a feat**. The GM confirms original-level prerequisites and optional fees. After seven days, resolve the project to pay any fee. Replace the feat through PF2e Toolbelt’s **Retrain Feats Button** or on the sheet, then confirm the replacement in QOL MJ.
 - **Parallel crafting**. If Crafting QOL 1.1.0 or later is active, its projects are also selectable here. Use whole days when any crafting project is selected. The world clock advances once for the entire selection.
+
+## License
+
+The project's original code and documentation are licensed under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only).

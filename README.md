@@ -1,4 +1,4 @@
-# QOL MJ 1.4.3 · Pathfinder 2e
+# QOL MJ 1.9.1 · Pathfinder 2e
 
 [English guide](README-EN.md)
 
@@ -100,3 +100,7 @@ Dans **Actions rapides → Temps libre**, le MJ crée un apprentissage ou un ré
 - **Apprendre un sort**. Indique l’UUID du sort, le grimoire ou répertoire, le DD et confirme l’accès à la source. Le module propose le coût et une heure par rang. Quand l’étude est terminée, le MJ lance le jet PF2e dans le tableau. Le module déduit les matériaux selon le degré et ajoute le sort en cas de réussite. Après un échec, il attend un gain de niveau pour le même sort.
 - **Réentraîner un don**. Le MJ vérifie les prérequis au niveau d’origine et saisit les frais éventuels. Après sept jours, valide l’activité pour appliquer les frais. Remplace ensuite le don sur la fiche, avec **PF2e Toolbelt → Retrain Feats Button** ou manuellement, puis confirme le remplacement dans le tableau.
 - **Artisanat en parallèle**. Avec Crafting QOL 1.1.0 ou ultérieur actif, les projets de fabrication figurent également dans ce tableau. Si un projet de fabrication est coché, sélectionne des jours entiers. L’horloge avance une fois pour toute la sélection.
+
+## Licence
+
+Le code original et la documentation du module sont sous [GNU General Public License version 3 uniquement](LICENSE) (GPL-3.0-only).
