@@ -1,3 +1,4 @@
+import "./combat-clock.js";
 import {shops} from "./shop.js";
 import {ID,active,enabled,source,panel,list,option,run,warn} from "./shared.js";
 import {tr} from "./i18n.js";
