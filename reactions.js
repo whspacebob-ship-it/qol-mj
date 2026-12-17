@@ -1,3 +1,4 @@
+import {incomingDamage,blockDamage} from "./shield-block.js";
 import {announceReaction,beginReaction,externalReactionSpent,markReaction,spentReaction} from "./reaction-tracking.js";
 import {active,chatClass,enabled,list,esc,run,warn,panel,option} from "./shared.js";
 import {tr} from "./i18n.js";
@@ -10,7 +11,7 @@ const available=a=>Array.from(a.items).filter(i=>!i.isSuppressed&&(i.system?.act
 const near=(t,x,reach)=>t===x||t.distanceTo?.(x)<=reach;
 const reach=t=>Number(t.actor.getReach?.({action:"attack"})??t.actor.system.attributes?.reach?.base??5);
 const pending=new Map();
-function offer(t,x,kind,items){
+function offer(t,x,kind,items,message){
  if(!items.length||spentReaction(t))return;
  const key=t.id+kind;
  if(pending.has(key))pending.get(key).remove();
@@ -27,7 +28,7 @@ function offer(t,x,kind,items){
  b.textContent=t.name+" · "+reason+" — "+items.map(i=>i.name).join(", ");
  b.title=tr("Vérifier les conditions et choisir une réaction","Check the requirements and choose a reaction");
  const remove=()=>{b.remove();if(pending.get(key)===b)pending.delete(key)};
- b.onclick=()=>{remove();run(()=>reactions(t,x,items))};
+ b.onclick=()=>{remove();run(()=>reactions(t,x,items,message))};
  pending.set(key,b);
  let box=document.getElementById("qm-alerts");
  if(!box){box=document.createElement("div");box.id="qm-alerts";document.body.append(box)}
@@ -80,21 +81,22 @@ Hooks.on("createChatMessage",m=>{
    if(c.outcome==="criticalFailure")offer(t,x,"miss",items.filter(i=>types[i.slug]==="miss"));
   }
   if(c.type==="damage-roll"&&x!==t){
-   if(y===t)offer(t,x,"damage",items.filter(i=>types[i.slug]==="damage"));
+   if(y===t)offer(t,x,"damage",items.filter(i=>types[i.slug]==="damage"),m);
    else if(y.document.disposition===t.document.disposition&&near(t,y,15)&&near(t,x,15))
     offer(t,x,"ally",items.filter(i=>types[i.slug]==="ally"));
   }
  }
 });
-export function reactions(t,x,subset){
+export function reactions(t,x,subset,message){
+ const hit=message??incomingDamage(t);
  const items=subset??available(t.actor);
  const strikes=(t.actor.system.actions??[]).filter(s=>s.ready!==false&&s.variants?.[0]&&s.item?.isMelee!==false);
  const spent=spentReaction(t);
  const target=x??[...game.user.targets][0];
  panel(tr("Réactions","Reactions")+" · "+t.name,`<p>${spent?tr("Réaction signalée comme utilisée.","Reaction marked as used."):tr("Vérifie le déclencheur, la portée et les exceptions avant de confirmer.","Check the trigger, reach and exceptions before confirming.")}</p>
- ${items.map((i,j)=>`<div class="qm-item"><b>${esc(i.name)}</b><button data-info="${j}">${tr("Lire","Read")}</button><button data-use="${j}" ${spent?"disabled":""}>${types[i.slug]==="move"?tr("Frapper","Strike"):tr("Signaler","Announce")}</button></div>`).join("")||`<p>${tr("Aucune réaction sur la fiche.","No reactions on the character sheet.")}</p>`}
+ ${items.map((i,j)=>`<div class="qm-item"><b>${esc(i.name)}</b><button data-info="${j}">${tr("Lire","Read")}</button><button data-use="${j}" ${spent?"disabled":""}>${types[i.slug]==="move"?tr("Frapper","Strike"):i.slug==="shield-block"?tr("Bloquer les dégâts","Block damage"):tr("Signaler","Announce")}</button></div>`).join("")||`<p>${tr("Aucune réaction sur la fiche.","No reactions on the character sheet.")}</p>`}
  ${items.some(i=>types[i.slug]==="move")?`<label>${tr("Frappe sans pénalité contre","Strike without a multiple attack penalty against")} ${esc(target?.name??tr("une cible à désigner","a target of your choice"))}<select>${strikes.map((s,j)=>option(j,s.label??s.item.name)).join("")}</select></label>`:""}
- <small>${tr("« Signaler » publie la réaction. Applique ses effets manuellement. Pour Aider, utilise la carte préparée dans le chat.","“Announce” posts the reaction to chat. Apply its effects manually. To Aid, use the prepared card in chat.")}</small>
+ <small>${tr("« Signaler » publie la réaction. Blocage applique directement les dégâts du dernier jet ciblé. Pour Aider, utilise la carte préparée dans le chat.","“Announce” posts the reaction to chat. Block applies damage from the latest targeted roll directly. To Aid, use the prepared card in chat.")}</small>
  ${game.combat?.started&&enabled("localReactions")&&!externalReactionSpent(t)?`<button data-toggle>${spent?tr("Rétablir la réaction","Restore reaction"):tr("Marquer comme utilisée","Mark as used")}</button>`:""}`,d=>{
  d.onclick=e=>run(async()=>{
   const b=e.target.closest("button");if(!b||!t.actor.isOwner)return;
@@ -131,6 +133,7 @@ export function reactions(t,x,subset){
     }
     data.flavor=(data.flavor??"")+' <span class="action-glyph">R</span>';
     if(active("pf2e-auto-action-tracker"))data.flags["pf2e-auto-action-tracker"]={...data.flags["pf2e-auto-action-tracker"],isExplicitUse:true};
+    if(i.slug==="shield-block")await blockDamage(t,hit);
     if(!await chatClass().create(data))return;
    }
    await markReaction(t,true,{recorded:true});
