@@ -1,3 +1,4 @@
+import {active} from "./shared.js";
 import {tr} from "./i18n.js";
 
 export function incomingDamage(token) {
@@ -13,7 +14,18 @@ export function incomingDamage(token) {
  return null;
 }
 
+export const managedByZone=message=>active("zone-mj")&&!!message?.flags?.["zone-mj"]?.managedDamage;
+
+export function validateZoneBlock(token,message){
+ const shield=token.actor.attributes?.shield;
+ if(!game.users.activeGM||!managedByZone(message)||message.flags["zone-mj"].blockWindow===false||
+    incomingDamage(token)?.id!==message.id||!shield?.raised||shield.broken||shield.destroyed||
+    !message.rolls?.[0]?.instances?.some(i=>!i.persistent&&["bludgeoning","piercing","slashing"].includes(i.type)))
+  throw Error(tr("Ce jet ne peut pas être bloqué dans Zone MJ.","This roll cannot be blocked in Zone MJ."));
+}
+
 export async function blockDamage(token, message) {
+ if(managedByZone(message))throw Error(tr("Annonce le blocage dans Zone MJ.","Announce the block in Zone MJ."));
  const actor = token.actor;
  const shield = actor.attributes?.shield;
  if (!shield?.raised || shield.broken || shield.destroyed)

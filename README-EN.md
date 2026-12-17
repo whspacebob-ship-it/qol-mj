@@ -1,4 +1,4 @@
-# QOL MJ 1.9.1 · PF2e
+# QOL MJ 1.9.2 · PF2e
 
 ## Installation and GM settings
 
@@ -68,3 +68,7 @@ In **Quick actions → Downtime**, the GM can schedule Learn a Spell and feat re
 ## License
 
 The project's original code and documentation are licensed under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only).
+
+### Shield Block on a Zone MJ card
+
+With **Zone MJ 1.4.0**, a managed bomb damage card can offer **Announce in Zone MJ** to the primary target of a qualifying physical attack. The GM confirms Shield Block and applies damage once in the tracker. Other supported targeted damage rolls keep the direct QOL MJ workflow.

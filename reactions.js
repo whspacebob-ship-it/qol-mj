@@ -1,4 +1,4 @@
-import {incomingDamage,blockDamage} from "./shield-block.js";
+import {incomingDamage,blockDamage,managedByZone,validateZoneBlock} from "./shield-block.js";
 import {announceReaction,beginReaction,externalReactionSpent,markReaction,spentReaction} from "./reaction-tracking.js";
 import {active,chatClass,enabled,list,esc,run,warn,panel,option} from "./shared.js";
 import {tr} from "./i18n.js";
@@ -89,14 +89,15 @@ Hooks.on("createChatMessage",m=>{
 });
 export function reactions(t,x,subset,message){
  const hit=message??incomingDamage(t);
+ const tracked=managedByZone(hit);
  const items=subset??available(t.actor);
  const strikes=(t.actor.system.actions??[]).filter(s=>s.ready!==false&&s.variants?.[0]&&s.item?.isMelee!==false);
  const spent=spentReaction(t);
  const target=x??[...game.user.targets][0];
  panel(tr("Réactions","Reactions")+" · "+t.name,`<p>${spent?tr("Réaction signalée comme utilisée.","Reaction marked as used."):tr("Vérifie le déclencheur, la portée et les exceptions avant de confirmer.","Check the trigger, reach and exceptions before confirming.")}</p>
- ${items.map((i,j)=>`<div class="qm-item"><b>${esc(i.name)}</b><button data-info="${j}">${tr("Lire","Read")}</button><button data-use="${j}" ${spent?"disabled":""}>${types[i.slug]==="move"?tr("Frapper","Strike"):i.slug==="shield-block"?tr("Bloquer les dégâts","Block damage"):tr("Signaler","Announce")}</button></div>`).join("")||`<p>${tr("Aucune réaction sur la fiche.","No reactions on the character sheet.")}</p>`}
+ ${items.map((i,j)=>`<div class="qm-item"><b>${esc(i.name)}</b><button data-info="${j}">${tr("Lire","Read")}</button><button data-use="${j}" ${spent?"disabled":""}>${types[i.slug]==="move"?tr("Frapper","Strike"):i.slug==="shield-block"?(tracked?tr("Annoncer dans Zone MJ","Announce in Zone MJ"):tr("Bloquer les dégâts","Block damage")):tr("Signaler","Announce")}</button></div>`).join("")||`<p>${tr("Aucune réaction sur la fiche.","No reactions on the character sheet.")}</p>`}
  ${items.some(i=>types[i.slug]==="move")?`<label>${tr("Frappe sans pénalité contre","Strike without a multiple attack penalty against")} ${esc(target?.name??tr("une cible à désigner","a target of your choice"))}<select>${strikes.map((s,j)=>option(j,s.label??s.item.name)).join("")}</select></label>`:""}
- <small>${tr("« Signaler » publie la réaction. Blocage applique directement les dégâts du dernier jet ciblé. Pour Aider, utilise la carte préparée dans le chat.","“Announce” posts the reaction to chat. Block applies damage from the latest targeted roll directly. To Aid, use the prepared card in chat.")}</small>
+ <small>${tr("« Signaler » publie la réaction. Pour les dégâts gérés par Zone MJ, le MJ valide le blocage et applique les dégâts dans son suivi. Pour Aider, utilise la carte préparée dans le chat.","“Announce” posts the reaction to chat. For damage managed by Zone MJ, the GM confirms the block and applies damage from its tracker. To Aid, use the prepared card in chat.")}</small>
  ${game.combat?.started&&enabled("localReactions")&&!externalReactionSpent(t)?`<button data-toggle>${spent?tr("Rétablir la réaction","Restore reaction"):tr("Marquer comme utilisée","Mark as used")}</button>`:""}`,d=>{
  d.onclick=e=>run(async()=>{
   const b=e.target.closest("button");if(!b||!t.actor.isOwner)return;
@@ -133,7 +134,14 @@ export function reactions(t,x,subset,message){
     }
     data.flavor=(data.flavor??"")+' <span class="action-glyph">R</span>';
     if(active("pf2e-auto-action-tracker"))data.flags["pf2e-auto-action-tracker"]={...data.flags["pf2e-auto-action-tracker"],isExplicitUse:true};
-    if(i.slug==="shield-block")await blockDamage(t,hit);
+    if(i.slug==="shield-block"){
+     const source=hit?.id?game.messages.get(hit.id)??hit:hit;
+     if(managedByZone(source)){
+      validateZoneBlock(t,source);
+      data.speaker=chatClass().getSpeaker({token:t.document,actor:t.actor});
+      data.flags["zone-mj"]={reaction:{source:source.id,token:t.document.uuid,slug:i.slug}};
+     }else await blockDamage(t,source);
+    }
     if(!await chatClass().create(data))return;
    }
    await markReaction(t,true,{recorded:true});

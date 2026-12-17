@@ -1,4 +1,4 @@
-# QOL MJ 1.9.1 · Pathfinder 2e
+# QOL MJ 1.9.2 · Pathfinder 2e
 
 [English guide](README-EN.md)
 
@@ -104,3 +104,7 @@ Dans **Actions rapides → Temps libre**, le MJ crée un apprentissage ou un ré
 ## Licence
 
 Le code original et la documentation du module sont sous [GNU General Public License version 3 uniquement](LICENSE) (GPL-3.0-only).
+
+### Blocage sur une carte gérée par Zone MJ
+
+Avec **Zone MJ 1.4.0**, une carte de dégâts de bombe prise en charge par Zone MJ peut proposer **Annoncer dans Zone MJ** à la cible principale qui peut bloquer l’attaque physique. La réaction passe dans le suivi du MJ. Le MJ valide le blocage et applique les dégâts une fois depuis le suivi. Pour les jets ciblés habituels, QOL MJ conserve son fonctionnement direct.
