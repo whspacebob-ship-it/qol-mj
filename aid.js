@@ -1,4 +1,5 @@
-import {chatClass,effect,enabled,markReaction,spentReaction} from "./shared.js";
+import {beginReaction,markReaction,spentReaction} from "./reaction-tracking.js";
+import {chatClass,effect,enabled} from "./shared.js";
 import {tr} from "./i18n.js";
 const ID="qol-mj", busy=new Set();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -115,9 +116,15 @@ async function handle(m,action){
   if(enabled("reactions")&&spentReaction(h)&&!confirm(tr("Réaction déjà signalée comme utilisée. As-tu une réaction supplémentaire ?","Your reaction is already marked as used. Do you have another reaction?")))return;
   const a=h.actor,stat=a.getStatistic(p.skill);
   if(!stat)return warn(tr("Compétence indisponible.","Skill unavailable."));
-  const [r]=await game.pf2e.actions.get("aid").use({actors:[a],statistic:p.skill,difficultyClass:{value:p.dc},target:t});
-  if(!r)return;
-  if(enabled("reactions"))await markReaction(h);
+  const release=beginReaction(h);
+  if(!release)return;
+  let r;
+  try{
+   [r]=await game.pf2e.actions.get("aid").use({actors:[a],statistic:p.skill,difficultyClass:{value:p.dc},target:t,
+    rollOptions:["action:reaction","qol-mj:reaction"]});
+   if(!r)return;
+   if(enabled("reactions"))await markReaction(h,true,{recorded:!!r.message});
+  }finally{release()}
   if(r.message?.blind||r.message?.whisper?.length)return warn(tr("Jet privé. Le MJ peut appliquer le résultat manuellement.","Private roll. The GM can apply the result manually."));
   const value=bonus(r.outcome,stat.rank??a.skills[p.skill]?.rank);
   if(value===undefined)return warn(tr("Résultat indéterminé. Utilise l’arbitrage MJ.","Unknown outcome. Ask the GM to set the result."));

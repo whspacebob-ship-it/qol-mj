@@ -1,4 +1,4 @@
-# QOL MJ 1.4.1 · PF2e
+# QOL MJ 1.4.2 · PF2e
 
 ## Installation and GM settings
 
@@ -20,7 +20,7 @@
 Use the die icon in token controls. Automatic layout uses token tools alone with PF2e HUD or Argon. The GM can require compact or full layout in all browsers.
 
 - **Aid** lets you choose an ally, skill and task. Prepare, react on the card, and have the ally roll once with the circumstance modifier. The GM can adjust the DC or result. Resolve private checks and special abilities manually.
-- **Reactions** suggests opportunities based on movement and public messages. Check requirements and timing before using one. Mark reactions taken outside QOL MJ manually.
+- **Reactions** suggests opportunities based on movement and public messages. Check requirements and timing before using one. Reads explicit reaction use in chat and supported action counters. Mark anything without a detectable signal manually.
 - **Rest and recovery** opens the native Treat Wounds and Repair actions. The GM records treated characters, Focus Points and ten minutes of time. Avoid advancing time twice through a separate camping tool.
 - **Recall Knowledge** lets a player target an NPC and submit a question. The GM adjusts the DC, rolls privately, then shares the appropriate information.
 
@@ -33,3 +33,8 @@ Recall Knowledge follows the GM’s Foundry dice setting and stays private to GM
 Owned PCs and NPCs with an active Fly Speed get a **Flight** button in their token HUD. **Take off** sets native token elevation and records the starting elevation. **Land** restores it. The animated marker respects the browser’s reduced motion preference.
 
 Roll attacks from the PF2e sheet. If a targeted attack is posted to chat and the tokens are at different elevations, QOL MJ shows a notice on the roller’s client. PF2e handles the roll, distance, range and its modifiers.
+
+
+## Reaction tracking
+
+QOL MJ reads explicit Toolbelt use and PF2e reaction rolls, including rolls launched through Workbench. Sharing a description alone does not spend a reaction. Toolbelt and Workbench do not expose reaction counters. When PF2E Automated Action Tracker is active, QOL MJ reads its combatant log and marks QOL MJ reaction messages for the tracker to count. Restore a tracked reaction in the tracker. QOL MJ also reads and updates the visible Argon PF2e reaction counter when the HUD is bound to the same actor.

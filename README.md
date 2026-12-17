@@ -1,4 +1,4 @@
-# QOL MJ 1.4.1 · Pathfinder 2e
+# QOL MJ 1.4.2 · Pathfinder 2e
 
 [English guide](README-EN.md)
 
@@ -22,7 +22,7 @@ Le module utilise les [paramètres de monde Foundry](https://foundryvtt.com/api/
 
 En combat, les joueurs reçoivent des suggestions pour leurs personnages et le MJ pour les PNJ sans propriétaire joueur. Le module observe les déplacements depuis une case à portée sur grille carrée et les cartes PF2e publiques compatibles. Il suggère notamment Frappe réactive, Immobilisation (Stand Still), Esquive agile, Riposte opportune, Blocage au bouclier et certaines réactions de champion. Les déclencheurs dépendent des identifiants des capacités et des informations figurant dans le chat. Une alerte ouvre le choix, elle ne suspend pas le tour. Le bouton Lire ouvre la fiche de la capacité.
 
-Vérifier la portée, les obstacles, le type de mouvement, les déclencheurs et les ressources. Les Pas, téléportations et mouvements forcés peuvent produire une suggestion indue. La Frappe de réaction utilise la première variante sans pénalité. Un déplacement déjà terminé peut nécessiter de replacer le token. Les autres réactions sont annoncées dans le chat, leurs effets sont manuels. Le marqueur suit une réaction par tour de personnage et peut être rétabli pour les exceptions. Les réactions utilisées hors module ne sont pas décomptées automatiquement.
+Vérifier la portée, les obstacles, le type de mouvement, les déclencheurs et les ressources. Les Pas, téléportations et mouvements forcés peuvent produire une suggestion indue. La Frappe de réaction utilise la première variante sans pénalité. Un déplacement déjà terminé peut nécessiter de replacer le token. Les autres réactions sont annoncées dans le chat, leurs effets sont manuels. Le marqueur suit une réaction par tour de personnage et peut être rétabli pour les exceptions. QOL MJ lit les compteurs compatibles et les usages explicites dans le chat. Signale à la main une réaction qui ne produit aucun signal reconnu.
 
 ## Repos et récupération
 
@@ -65,3 +65,10 @@ Le jet de Se souvenir lancé par le MJ suit son mode de dés et reste réservé 
 Un PJ ou PNJ contrôlé avec une vitesse de vol active reçoit le bouton **Vol** dans son HUD. **Décoller** mémorise le point de départ et règle l’élévation native du pion. **Atterrir** revient à l’altitude de départ. Le repère animé respecte le réglage de réduction des animations du navigateur.
 
 Lance les attaques depuis la fiche PF2e. Si une attaque ciblée est publiée dans le chat et que les pions sont à des altitudes différentes, QOL MJ affiche un avertissement sur le client qui a lancé le jet. PF2e gère le jet, la distance, la portée et ses modificateurs.
+
+
+## Synchronisation des réactions
+
+- **Toolbelt et Workbench**. QOL MJ détecte les usages de réaction explicitement marqués par Toolbelt et les jets PF2e de réaction, y compris quand ils proviennent de Workbench. La publication d’une simple description ne dépense pas la réaction. Ces modules ne fournissent pas de compteur de réactions à modifier.
+- **PF2E Automated Action Tracker**. Lorsque le module est actif, QOL MJ lit le journal du combattant. Une réaction réalisée dans QOL MJ est signalée dans son message de chat pour que le Tracker la comptabilise. Rétablis une réaction décomptée par le Tracker depuis son interface.
+- **Argon PF2e**. Si le HUD est ouvert sur le personnage, QOL MJ lit le compteur affiché et met à jour ce compteur quand le personnage utilise une réaction depuis QOL MJ. QOL MJ conserve son suivi local pour les usages distincts du HUD.

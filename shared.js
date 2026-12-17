@@ -35,13 +35,3 @@ export function panel(title,html,setup){
  d.onclose=()=>d.remove();d.querySelector("header button").onclick=()=>d.close();
  document.body.append(d);setup?.(d);d.showModal();return d;
 }
-function cycle(t){
- if(!enabled("localReactions"))return null;
- const c=game.combat;if(!c?.started)return null;
- const index=c.turns.findIndex(x=>x.tokenId===t.id);
- return index<0?null:c.id+"-"+t.id+"-"+(c.round-(index>c.turn?1:0));
-}
-export function spentReaction(t){const k=cycle(t);return !!k&&t.actor.getFlag(ID,"reaction")===k}
-export async function markReaction(t,spent=true){
- const k=cycle(t);if(k)await t.actor.setFlag(ID,"reaction",spent?k:"");
-}

@@ -47,7 +47,7 @@ Hooks.once("init",()=>{
    full:tr("Complet · outils de pion et barre de macros","Full · token tools and hotbar")
   }
  });
- game.settings.register(ID,"localReactions",{scope:"world",restricted:true,config:true,name:tr("Suivre une réaction par tour dans QOL MJ","Track one reaction per turn in QOL MJ"),hint:tr("Les réactions effectuées en dehors de QOL MJ sont à signaler manuellement.","Mark reactions used outside QOL MJ manually."),type:Boolean,default:true});
+ game.settings.register(ID,"localReactions",{scope:"world",restricted:true,config:true,name:tr("Suivre les réactions dans QOL MJ","Track reactions in QOL MJ"),hint:tr("Lit les usages explicites du chat et les compteurs compatibles. Signale les autres réactions à la main.","Read explicit chat use and compatible trackers. Mark other reactions manually."),type:Boolean,default:true});
  (game.modules.get(ID).api??={}).open=open;
 });
 function dock(){

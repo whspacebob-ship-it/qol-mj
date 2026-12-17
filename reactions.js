@@ -1,4 +1,5 @@
-import {enabled,list,esc,run,warn,spentReaction,markReaction,panel,option} from "./shared.js";
+import {announceReaction,beginReaction,externalReactionSpent,markReaction,spentReaction} from "./reaction-tracking.js";
+import {active,chatClass,enabled,list,esc,run,warn,panel,option} from "./shared.js";
 import {tr} from "./i18n.js";
 const types={
  "reactive-strike":"move","attack-of-opportunity":"move","stand-still":"move",
@@ -94,18 +95,46 @@ export function reactions(t,x,subset){
  ${items.map((i,j)=>`<div class="qm-item"><b>${esc(i.name)}</b><button data-info="${j}">${tr("Lire","Read")}</button><button data-use="${j}" ${spent?"disabled":""}>${types[i.slug]==="move"?tr("Frapper","Strike"):tr("Signaler","Announce")}</button></div>`).join("")||`<p>${tr("Aucune réaction sur la fiche.","No reactions on the character sheet.")}</p>`}
  ${items.some(i=>types[i.slug]==="move")?`<label>${tr("Frappe sans pénalité contre","Strike without a multiple attack penalty against")} ${esc(target?.name??tr("une cible à désigner","a target of your choice"))}<select>${strikes.map((s,j)=>option(j,s.label??s.item.name)).join("")}</select></label>`:""}
  <small>${tr("« Signaler » publie la réaction. Applique ses effets manuellement. Pour Aider, utilise la carte préparée dans le chat.","“Announce” posts the reaction to chat. Apply its effects manually. To Aid, use the prepared card in chat.")}</small>
- ${game.combat?.started&&enabled("localReactions")?`<button data-toggle>${spent?tr("Rétablir la réaction","Restore reaction"):tr("Marquer comme utilisée","Mark as used")}</button>`:""}`,d=>{
+ ${game.combat?.started&&enabled("localReactions")&&!externalReactionSpent(t)?`<button data-toggle>${spent?tr("Rétablir la réaction","Restore reaction"):tr("Marquer comme utilisée","Mark as used")}</button>`:""}`,d=>{
  d.onclick=e=>run(async()=>{
   const b=e.target.closest("button");if(!b||!t.actor.isOwner)return;
-  if(b.hasAttribute("data-toggle")){d.close();return markReaction(t,!spent)}
+  if(b.hasAttribute("data-toggle")){
+   const used=spentReaction(t);
+   if(externalReactionSpent(t))return warn(tr("Rétablis la réaction dans le compteur qui la suit.","Restore the reaction in its action tracker."));
+   d.close();
+   if(used)return markReaction(t,false);
+   if(!active("pf2e-auto-action-tracker"))return markReaction(t);
+   const message=await announceReaction(t,tr("Réaction utilisée","Reaction used"));
+   return markReaction(t,true,{recorded:!!message});
+  }
   if(b.dataset.info!==undefined){d.close();return items[b.dataset.info].sheet.render(true)}
   const i=items[b.dataset.use];if(!i||spentReaction(t))return;
-  if(types[i.slug]==="move"){
-   const strike=strikes[d.querySelector("select").value];
-   if(!strike||!target||target===t)return warn(tr("Choisis une cible et une Frappe de mêlée.","Choose a target and a melee Strike."));
-   d.close();if(!await strike.variants[0].roll({target,options:["action:"+i.slug,"qol-mj:reaction"]}))return;
-  }else{d.close();await i.toMessage()}
-  await markReaction(t);
+  const release=beginReaction(t);
+  if(!release)return;
+  try{
+   if(types[i.slug]==="move"){
+    const strike=strikes[d.querySelector("select").value];
+    if(!strike||!target||target===t)return warn(tr("Choisis une cible et une Frappe de mêlée.","Choose a target and a melee Strike."));
+    d.close();if(!await strike.variants[0].roll({target,options:["action:"+i.slug,"action:reaction","qol-mj:reaction"]}))return;
+   }else{
+    d.close();
+    // Preserve the original item's PF2e card and annotate it before publishing.
+    const draft=await i.toMessage(null,{create:false});
+    if(!draft?.toObject)return;
+    const data=draft.toObject();
+    data.flags??={};
+    data.flags.pf2e??={};
+    data.flags.pf2e.context={...data.flags.pf2e.context,type:"reaction",options:["action:reaction","qol-mj:reaction"]};
+    const originOptions=data.flags.pf2e.origin?.rollOptions;
+    if(Array.isArray(originOptions)&&!originOptions.includes("origin:action:slug:use-action")){
+     originOptions.push("origin:action:slug:use-action");
+    }
+    data.flavor=(data.flavor??"")+' <span class="action-glyph">R</span>';
+    if(active("pf2e-auto-action-tracker"))data.flags["pf2e-auto-action-tracker"]={...data.flags["pf2e-auto-action-tracker"],isExplicitUse:true};
+    if(!await chatClass().create(data))return;
+   }
+   await markReaction(t,true,{recorded:true});
+  }finally{release()}
  });
  });
 }
