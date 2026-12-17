@@ -1,4 +1,4 @@
-import "./combat-clock.js";
+import {hexTravel} from "./hex-travel.js";
 import {shops} from "./shop.js";
 import {ID,active,enabled,source,panel,list,option,run,warn} from "./shared.js";
 import {tr} from "./i18n.js";
@@ -11,6 +11,7 @@ import {flight} from "./flight.js";
 const api=()=>game.modules.get(ID).api;
 function actions(){
  return {
+  hexTravel:["map",tr("Hexploration","Hexploration"),tr("Avancer le temps sur la carte de voyage","Advance time on the travel map"),hexTravel],
   shops:["store",tr("Boutiques","Shops"),tr("Stock, achats et ventes","Inventory, purchases and sales"),shops],
   reactions:["bolt",tr("Réactions","Reactions"),tr("Vérifier un déclencheur ou suivre la réaction du tour","Check a trigger or track this turn’s reaction"),reactions],
   rest:["campground",tr("Repos et récupération","Rest and recovery"),tr("Soins, réparation, focalisation et temps de jeu","Treat Wounds, Repair, Refocus and advance time"),rest],
@@ -23,7 +24,7 @@ function actions(){
 function open(){
  if(!canvas?.ready)return warn(tr("Ouvre une scène.","Open a scene."));
  const active=source(), available=actions();
- const buttons=Object.entries(available).filter(([k])=>enabled(k)&&(k!=="flurry"||api().flurry.available()));
+ const buttons=Object.entries(available).filter(([k])=>enabled(k)&&(k!=="hexTravel"||game.user.isGM)&&(k!=="flurry"||api().flurry.available()));
  panel(tr("Actions rapides","Quick actions"),`<label>${tr("Personnage","Character")}<select><option value="">${tr("Choisir un personnage…","Choose a character…")}</option>${list().map(t=>option(t.id,t.name,t===active)).join("")}</select></label>`+
  buttons.map(([k,[icon,name,hint]])=>`<button class="qm-row" data-qm="${k}"><i class="fa-solid fa-${icon}"></i><span>${name}<small>${hint}</small></span></button>`).join("")+
  (enabled("sideOnly")&&api().flurry.available()?'<button data-config>'+tr('Réglages du Déluge','Flurry settings')+'</button>':"")+
@@ -32,7 +33,7 @@ function open(){
   if(cfg)cfg.onclick=()=>{d.close();run(()=>api().flurry.configure())};
   for(const b of d.querySelectorAll("[data-qm]"))b.onclick=()=>run(()=>{
    const t=list().find(t=>t.id===d.querySelector("select").value),k=b.dataset.qm;
-   if(!t&&k!=="shops"&&k!=="flurry"&&!(game.user.isGM&&k==="rest"))return warn(tr("Choisis un personnage.","Choose a character."));
+   if(!t&&k!=="hexTravel"&&k!=="shops"&&k!=="flurry"&&!(game.user.isGM&&k==="rest"))return warn(tr("Choisis un personnage.","Choose a character."));
    d.close();return available[k][3](t);
   });
  });

@@ -81,6 +81,8 @@ Le MJ crée un marchand dans **Actions rapides → Boutiques** et configure son 
 
 Les achats et ventes sont exécutés automatiquement par le client du MJ connecté. La fenêtre affiche les dernières transactions visibles, avec le personnage, la quantité, le total et le résultat. Toute la table peut aussi lire le reçu dans le chat public. Si le prix a changé depuis l’affichage, le joueur peut revoir le nouveau total avant de cliquer de nouveau.
 
-### Horloge de combat
+### Hexploration
 
-Le suivi de combat affiche l’heure du monde à la seconde. Foundry la fait avancer à chaque changement de round selon la cadence PF2e de six secondes par défaut. QOL MJ conserve la cadence native et rétablit les six secondes si aucune durée de combat n’est configurée. Les joueurs voient l’heure si le réglage PF2e de l’horloge du monde leur en donne l’accès.
+Sur une carte à grille hexagonale, le MJ ouvre **Actions rapides → Hexploration**, choisit le pion du groupe et règle les minutes par hexagone. La durée proposée est de 480 minutes. Adapte-la à la vitesse du groupe et au terrain. Les déplacements à la souris ou au clavier hors combat font avancer l’horloge de Foundry pour chaque hexagone parcouru. Les réglages sont enregistrés par scène.
+
+Si tu utilises aussi le module Kingdom Building, Camping & Weather, le bouton manuel **+1 activité d’hexploration** avance également l’horloge. Réserve-le aux activités qui ne sont pas déjà comptées par le déplacement.

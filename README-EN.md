@@ -45,6 +45,8 @@ GMs create a merchant from **Quick actions → Shops** and manage stock on its P
 
 The connected GM's client processes purchases and sales automatically. The shop window shows recent visible transactions with the character, quantity, total and result. Everyone at the table can also read the receipt in public chat. When a price has changed since it was displayed, the player can review the updated total before trying again.
 
-### Combat clock
+### Hexploration
 
-The combat tracker shows the world time to the second. Foundry advances it as rounds change, at PF2e’s default pace of six seconds per round. QOL MJ preserves the native pace and restores the six-second default when no combat duration is configured. Players see the time when the PF2e world clock settings allow it.
+On a hex-grid map, the GM opens **Quick actions → Hexploration**, chooses the party token and sets the minutes per hex. The suggested starting value is 480 minutes. Adjust it for the party’s speed and terrain. Mouse and keyboard moves outside combat advance Foundry’s world clock for each hex traveled. Settings are saved per scene.
+
+If you also use Kingdom Building, Camping & Weather, its manual **+1 hexploration activity** button also advances the clock. Use it for activities that haven't already been counted through movement.
