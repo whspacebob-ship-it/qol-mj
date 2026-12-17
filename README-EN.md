@@ -50,3 +50,9 @@ The connected GM's client processes purchases and sales automatically. The shop 
 On a hex-grid map, the GM opens **Quick actions → Hexploration**, chooses the party token and sets the minutes per hex. The suggested starting value is 480 minutes. Adjust it for the party’s speed and terrain. Mouse and keyboard moves outside combat advance Foundry’s world clock for each hex traveled. Settings are saved per scene.
 
 If you also use Kingdom Building, Camping & Weather, its manual **+1 hexploration activity** button also advances the clock. Use it for activities that haven't already been counted through movement.
+
+### Wands
+
+Use the button next to the wand on the sheet or choose **Quick actions → Wands**. A regular cast spends the charge through PF2e. At zero charges, **Overcharge** casts the spell and then rolls a DC 10 flat check with the caster’s Foundry dice settings. Success breaks the wand and it can be repaired. QOL MJ uses the standard thin wood values when the wand has no HP configured. Failure removes the wand from inventory and posts the result in chat.
+
+A second overcharge on the same in-game date destroys the wand without casting the spell, even after repair. PF2e’s native rest recharges wands. Use **Resume overcharge** if the roll is interrupted. Split stacks so each wand has its own tracking.

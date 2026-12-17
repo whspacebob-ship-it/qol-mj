@@ -86,3 +86,9 @@ Les achats et ventes sont exécutés automatiquement par le client du MJ connect
 Sur une carte à grille hexagonale, le MJ ouvre **Actions rapides → Hexploration**, choisit le pion du groupe et règle les minutes par hexagone. La durée proposée est de 480 minutes. Adapte-la à la vitesse du groupe et au terrain. Les déplacements à la souris ou au clavier hors combat font avancer l’horloge de Foundry pour chaque hexagone parcouru. Les réglages sont enregistrés par scène.
 
 Si tu utilises aussi le module Kingdom Building, Camping & Weather, le bouton manuel **+1 activité d’hexploration** avance également l’horloge. Réserve-le aux activités qui ne sont pas déjà comptées par le déplacement.
+
+### Baguettes
+
+Sur la fiche, utilise le bouton ajouté à côté de la baguette, ou ouvre **Actions rapides → Baguettes**. Le lancer normal consomme la charge via PF2e. À zéro charge, **Surcharger** lance le sort puis un jet nu DD 10 avec le réglage de dés Foundry de la personne qui lance. En cas de réussite, la baguette est brisée et peut être réparée. Si ses PV n’étaient pas renseignés, QOL MJ applique les valeurs d’une baguette en bois mince. En cas d’échec, elle est retirée de l’inventaire et le résultat est annoncé dans le chat.
+
+Une seconde surcharge le même jour en jeu détruit la baguette sans lancer le sort, même après réparation. Le repos natif recharge les baguettes. Si le jet est interrompu, utilise **Reprendre la surcharge**. Sépare les baguettes empilées pour que chaque objet conserve son propre suivi.

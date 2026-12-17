@@ -1,3 +1,4 @@
+import {wands} from "./wands.js";
 import {hexTravel} from "./hex-travel.js";
 import {shops} from "./shop.js";
 import {ID,active,enabled,source,panel,list,option,run,warn} from "./shared.js";
@@ -12,6 +13,7 @@ const api=()=>game.modules.get(ID).api;
 function actions(){
  return {
   hexTravel:["map",tr("Hexploration","Hexploration"),tr("Avancer le temps sur la carte de voyage","Advance time on the travel map"),hexTravel],
+  wands:["wand-sparkles",tr("Baguettes","Wands"),tr("Charges et surcharges des baguettes","Wand charges and overcharges"),wands],
   shops:["store",tr("Boutiques","Shops"),tr("Stock, achats et ventes","Inventory, purchases and sales"),shops],
   reactions:["bolt",tr("Réactions","Reactions"),tr("Vérifier un déclencheur ou suivre la réaction du tour","Check a trigger or track this turn’s reaction"),reactions],
   rest:["campground",tr("Repos et récupération","Rest and recovery"),tr("Soins, réparation, focalisation et temps de jeu","Treat Wounds, Repair, Refocus and advance time"),rest],
@@ -33,7 +35,7 @@ function open(){
   if(cfg)cfg.onclick=()=>{d.close();run(()=>api().flurry.configure())};
   for(const b of d.querySelectorAll("[data-qm]"))b.onclick=()=>run(()=>{
    const t=list().find(t=>t.id===d.querySelector("select").value),k=b.dataset.qm;
-   if(!t&&k!=="hexTravel"&&k!=="shops"&&k!=="flurry"&&!(game.user.isGM&&k==="rest"))return warn(tr("Choisis un personnage.","Choose a character."));
+   if(!t&&k!=="hexTravel"&&k!=="shops"&&k!=="wands"&&k!=="flurry"&&!(game.user.isGM&&k==="rest"))return warn(tr("Choisis un personnage.","Choose a character."));
    d.close();return available[k][3](t);
   });
  });
