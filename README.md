@@ -79,4 +79,4 @@ Lance les attaques depuis la fiche PF2e. Si une attaque ciblée est publiée dan
 
 Le MJ crée un marchand dans **Actions rapides → Boutiques** et configure son stock sur sa fiche PF2e. Dans la boutique, il sélectionne le personnage et règle séparément ses prix d’achat et de revente entre 0 et 200 %. À 100 %, le prix de la fiche s’applique. Le total est arrondi au cuivre inférieur.
 
-Les achats et ventes sont exécutés automatiquement par le client du MJ connecté. La fenêtre affiche les dernières transactions visibles, avec le personnage, la quantité, le total et le résultat. Le joueur et les MJ retrouvent aussi le reçu dans le chat privé. Si le prix a changé depuis l’affichage, le joueur peut revoir le nouveau total avant de cliquer de nouveau.
+Les achats et ventes sont exécutés automatiquement par le client du MJ connecté. La fenêtre affiche les dernières transactions visibles, avec le personnage, la quantité, le total et le résultat. Toute la table peut aussi lire le reçu dans le chat public. Si le prix a changé depuis l’affichage, le joueur peut revoir le nouveau total avant de cliquer de nouveau.

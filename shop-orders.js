@@ -13,7 +13,8 @@ export const tradeName = mode => mode==="buy" ? tr("Achat","Purchase") : tr("Ven
 
 export async function order(merchant,character,mode,item,quantity,quote) {
  return chatClass().create({
-  whisper:[...new Set([game.user.id,...game.users.filter(u=>u.isGM).map(u=>u.id)])],
+  whisper:[],
+  blind:false,
   content:`<p>${tr("Transaction en cours","Transaction in progress")} · ${esc(merchant.name)}</p>`,
   flags:{[ID]:{shopOrder:{merchant:merchant.id,character:character.uuid,mode,item:item.id,quantity,quote},
    shopReceipt:{status:"pending",item:item.name,character:character.name,amount:quote}}}

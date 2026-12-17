@@ -43,4 +43,4 @@ QOL MJ reads explicit Toolbelt use and PF2e reaction rolls, including rolls laun
 
 GMs create a merchant from **Quick actions → Shops** and manage stock on its PF2e sheet. In the shop, the GM selects a character and can set separate purchase and resale rates from 0 to 200%. At 100%, the item's listed price applies. The total is rounded down to the nearest copper piece.
 
-The connected GM's client processes purchases and sales automatically. The shop window shows recent visible transactions with the character, quantity, total and result. The requester and GMs can also find the receipt in private chat. When a price has changed since it was displayed, the player can review the updated total before trying again.
+The connected GM's client processes purchases and sales automatically. The shop window shows recent visible transactions with the character, quantity, total and result. Everyone at the table can also read the receipt in public chat. When a price has changed since it was displayed, the player can review the updated total before trying again.
