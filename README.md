@@ -1,4 +1,4 @@
-# QOL MJ 1.3.0 · Pathfinder 2e
+# QOL MJ 1.3.1 · Pathfinder 2e
 
 [English guide](README-EN.md)
 
@@ -30,7 +30,7 @@ Ouvrir le panneau avec le soigneur ou l’artisan, puis lancer Soigner les bless
 
 ## Se souvenir
 
-Cibler un PNJ, choisir le personnage qui pose la question et envoyer une demande privée. Le MJ ouvre la demande dans le chat ou lance directement le jet pour un personnage. PF2e fournit les DD selon le niveau, la rareté et les savoirs. Les étoiles désignent les compétences suggérées. Le MJ peut adapter le DD. Le nombre de tentatives utilise l’historique chargé pour le même couple personnage et créature. Le jet aveugle et le résumé sont destinés aux MJ. Le MJ communique la réponse de son choix et décide des tentatives après un échec. Le module ne génère pas de fausses informations automatiquement.
+Cibler un PNJ, choisir le personnage qui pose la question et envoyer une demande privée. Le MJ ouvre la demande dans le chat ou lance directement le jet pour un personnage. PF2e fournit les DD selon le niveau, la rareté et les savoirs. Les étoiles désignent les compétences suggérées. Le MJ peut adapter le DD. Le nombre de tentatives utilise l’historique chargé pour le même couple personnage et créature. Le jet secret et le résumé sont destinés aux MJ. Le MJ communique la réponse de son choix et décide des tentatives après un échec. Le module ne génère pas de fausses informations automatiquement.
 
 ## Aider
 
@@ -57,3 +57,5 @@ Remplacer le dossier qol-mj hors partie et redémarrer Foundry. Garder Automated
 Un effet PF2e Aider actif bloque le jet aidé de la carte pour éviter le cumul. Utiliser alors la fiche et clôturer la carte. Une immunité PF2e active rend indisponible la case de rappel du patient. Si le temps ou les points de focalisation ont changé entre l’ouverture et la validation, rouvrir le panneau.
 
 Le fichier COMPATIBILITE.md décrit les protections et les limites.
+
+Le jet de Se souvenir lancé par le MJ suit son mode de dés et reste réservé aux MJ. Les Frappes et tests natifs de PF2e suivent le mode de la personne qui les lance.

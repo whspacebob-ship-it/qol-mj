@@ -90,8 +90,10 @@ function resolve(t,x,question,skill,request){
    const stat=t.actor.getStatistic(d.querySelector("#qm-skill").value);
    if(request&&game.messages.some(m=>m.author?.isGM&&m.flags?.[ID]?.resolved===request.id))return warn(tr("Demande déjà traitée.","This request has already been resolved."));
    d.close();
+   // The GM is already the roller. GM-only visibility keeps the check private
+   // while allowing the native physical dice prompt.
    const roll=await stat.roll({token:t.document,target:x.actor,dc:{value:Number(dc.value)},
-    ...((game.release?.generation??13)>=14?{messageMode:"blind"}:{rollMode:"blindroll"}),
+    ...((game.release?.generation??13)>=14?{messageMode:"gm"}:{rollMode:"gmroll"}),
     skipDialog:true,extraRollOptions:["action:recall-knowledge","action:recall-knowledge:"+stat.slug,"secret"]});
    if(!roll)return;
    const n=roll.options?.degreeOfSuccess;

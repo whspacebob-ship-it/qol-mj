@@ -1,4 +1,4 @@
-# QOL MJ 1.3.0 · PF2e
+# QOL MJ 1.3.1 · PF2e
 
 ## Installation and GM settings
 
@@ -25,3 +25,5 @@ Use the die icon in token controls. Automatic layout uses token tools alone with
 - **Recall Knowledge** lets a player target an NPC and submit a question. The GM adjusts the DC, rolls privately, then shares the appropriate information.
 
 Test on a copy of the world with one GM and one player. Chromium tests used simulated Foundry and PF2e APIs.
+
+Recall Knowledge follows the GM’s Foundry dice setting and stays private to GMs. Native PF2e Strikes and checks follow the roller’s setting.
