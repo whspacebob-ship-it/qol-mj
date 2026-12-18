@@ -1,5 +1,5 @@
-import {ID,panel,option,esc,run,warn} from "./shared.js";
-import {shopItem,rate,rateKey,price,copper,order,receiptCard} from "./shop-orders.js";
+import {ID,panel,option,esc,run,warn,canTrade as tradesAllowed} from "./shared.js";
+import {shopItem,rate,rateKey,price,copper,order,receiptCard,tradePaused} from "./shop-orders.js";
 import {tr} from "./i18n.js";
 
 export function shops(token) {
@@ -44,7 +44,8 @@ function trade(merchant,character) {
 
 function refreshTrade(merchant,character,dialog) {
  const body=dialog.querySelector("[data-shop-body]");
- const canTrade=character?.type==="character" && character.isOwner;
+ const allowed=tradesAllowed();
+ const canTrade=allowed && character?.type==="character" && character.isOwner;
  const sliders=canTrade && game.user.isGM ? ["buy","sell"].map(mode=>{
   const percent=rate(merchant,character,mode);
   return `<label>${mode==="buy"?tr("Prix d’achat","Purchase price"):tr("Prix de revente","Resale price")}
@@ -61,7 +62,7 @@ function refreshTrade(merchant,character,dialog) {
  const requests=(game.messages?.contents??[]).filter(m=>m.isContentVisible &&
   m.getFlag?.(ID,"shopOrder")?.merchant===merchant.id && m.getFlag(ID,"shopReceipt"));
  const history=requests.slice(-20).reverse().map(m=>receiptCard(m.getFlag(ID,"shopOrder"),m.getFlag(ID,"shopReceipt"))).join("");
- const select=game.user.isGM ? `<label>${tr("Personnage","Character")}<select data-merchant-character>
+ const select=!allowed?`<small>${tradePaused()}</small>`:game.user.isGM ? `<label>${tr("Personnage","Character")}<select data-merchant-character>
  <option value="">${tr("Choisir un personnage…","Choose a character…")}</option>
  ${game.actors.filter(a=>a.type==="character").map(a=>option(a.id,a.name,a.uuid===character?.uuid)).join("")}
  </select></label>` : "";
@@ -95,7 +96,7 @@ function refreshTrade(merchant,character,dialog) {
    shopDialog.character=game.actors.get(input.value);
    return refreshTrade(merchant,shopDialog.character,dialog);
   }
-  if(!input.dataset.rate || !game.user.isGM || !canTrade)return;
+  if(!input.dataset.rate || !game.user.isGM || !canTrade || !tradesAllowed())return;
   body.inert=true;
   try{
    await merchant.update({[`flags.${ID}.shopRates.${rateKey(character)}.${input.dataset.rate}`]:input.valueAsNumber});

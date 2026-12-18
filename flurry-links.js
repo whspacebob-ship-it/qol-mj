@@ -1,4 +1,4 @@
-import {ID, enabled, run, warn} from "./shared.js";
+import {ID, enabled, run, warn, toolbeltFlurry} from "./shared.js";
 import {tr} from "./i18n.js";
 
 // The class feature and the action granted by an archetype are separate
@@ -97,6 +97,9 @@ export function installFlurryLinks({hasFlurry,current,launch}){
   const actor=ownAction(m);
   if(!actor)return;
   handled.add(m.id);
+  // Toolbelt runs the linked macro for an explicit use. Leave the manual
+  // button available if that macro did something other than roll Strikes.
+  if(toolbeltFlurry(m))return;
   if(!game.user.targets?.size){
    warn(tr("Cible un ou deux adversaires puis clique sur « 2 Frappes » dans le chat.","Target one or two foes, then click “2 Strikes” in chat."));
    return;

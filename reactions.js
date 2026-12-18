@@ -1,4 +1,4 @@
-import {incomingDamage,blockDamage,managedByZone,validateZoneBlock} from "./shield-block.js";
+import {incomingDamage,blockDamage,managedByZone,validateZoneBlock,appliedByToolbelt} from "./shield-block.js";
 import {announceReaction,beginReaction,externalReactionSpent,markReaction,spentReaction} from "./reaction-tracking.js";
 import {active,chatClass,enabled,list,esc,run,warn,panel,option} from "./shared.js";
 import {tr} from "./i18n.js";
@@ -81,7 +81,9 @@ Hooks.on("createChatMessage",m=>{
    if(c.outcome==="criticalFailure")offer(t,x,"miss",items.filter(i=>types[i.slug]==="miss"));
   }
   if(c.type==="damage-roll"&&x!==t){
-   if(y===t)offer(t,x,"damage",items.filter(i=>types[i.slug]==="damage"),m);
+   if(y===t){
+    if(!appliedByToolbelt(t,m))offer(t,x,"damage",items.filter(i=>types[i.slug]==="damage"),m);
+   }
    else if(y.document.disposition===t.document.disposition&&near(t,y,15)&&near(t,x,15))
     offer(t,x,"ally",items.filter(i=>types[i.slug]==="ally"));
   }

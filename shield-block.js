@@ -1,6 +1,11 @@
 import {active} from "./shared.js";
 import {tr} from "./i18n.js";
 
+export function appliedByToolbelt(token,message){
+ const applied=message?.flags?.["pf2e-toolbelt"]?.targetHelper?.applied;
+ return [token.id,token.document?.uuid].some(id=>id&&Object.values(applied?.[id]??{}).includes(true));
+}
+
 export function incomingDamage(token) {
  const messages = game.messages?.contents ?? [];
  for (let index = messages.length - 1; index >= 0; index--) {
@@ -9,7 +14,7 @@ export function incomingDamage(token) {
   if (flags?.appliedDamage?.uuid === token.actor.uuid) break;
   if (Date.now() - message.timestamp > 60000) break;
   if (flags?.context?.target?.token === token.document.uuid && flags.context.type === "damage-roll" &&
-      message.isContentVisible && !message.blind) return message;
+      message.isContentVisible && !message.blind) return appliedByToolbelt(token,message)?null:message;
  }
  return null;
 }
@@ -47,6 +52,8 @@ export async function blockDamage(token, message) {
  if (message.item?.isOfType("affliction","condition","effect"))
   for (const option of message.item.getRollOptions("item")) rollOptions.add(option);
  await actor.setFlag("qol-mj","blockedDamage",message.id);
+ if(appliedByToolbelt(token,game.messages.get?.(message.id)??message))
+  throw Error(tr("Toolbelt a déjà traité cette cible.","Toolbelt has already handled this target."));
  await clone.applyDamage({damage, token:token.document, item:message.item, rollOptions,
   outcome:context.outcome, shieldBlockRequest:true, skipIWR:false});
 }

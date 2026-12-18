@@ -1,4 +1,4 @@
-# QOL MJ 1.9.2 · PF2e
+# QOL MJ 1.10.0 · PF2e
 
 ## Installation and GM settings
 
@@ -6,6 +6,12 @@
 2. Restart Foundry, enable the module in your PF2e world, and reload all clients. Players do not need a separate download. Configure the module under **Configure Settings**.
 3. All module settings use Foundry’s world scope. They apply to connected players and future logins. Normal players cannot override them with local preferences. Force Client Settings may stay enabled for other modules. It is optional here. Existing world keys are preserved. Old client values are ignored.
 4. Under **Langue de l’interface / Interface language**, choose **Automatic** to follow each reader’s Foundry locale, or **Français** or **English** to use one language for everyone. Choose separately for each module. In automatic mode French locales use French and other locales use English. Accept Foundry’s client reload prompt. PF2e’s own dialogs, names and user text keep their original language. Some historical chat text and saved errors remain in their original language.
+
+## Smart Compatibility Manager
+
+As GM, open **QOL MJ → Smart Compatibility Manager** from the token controls. It shows active guards, potential overlaps, and declared dependencies of installed modules. **Check clients** compares the QOL version and world settings for each connected user and flags changes that require a reload. Clients that do not respond remain unverified.
+
+When Toolbelt’s **Better Merchant** is enabled, QOL pauses its own trades and keeps access to merchant sheets and transaction history. Using a linked Toolbelt macro to post a Flurry action card skips QOL’s automatic Strikes for that card. The manual button remains available. The manager lists the existing guards for standalone Aid and Flurry modules and for Automated Action Tracker. It reads the relevant settings and leaves third-party settings under GM control.
 
 ## Flurry of Blows
 

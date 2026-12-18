@@ -3,7 +3,8 @@ import {registerDowntime} from "./downtime.js";
 import {wands} from "./wands.js";
 import {hexTravel} from "./hex-travel.js";
 import {shops} from "./shop.js";
-import {ID,active,enabled,source,panel,list,option,run,warn} from "./shared.js";
+import {ID,enabled,source,panel,list,option,run,warn} from "./shared.js";
+import {openCompatibility} from "./compatibility.js";
 import {tr} from "./i18n.js";
 import "./aid.js";
 import "./flurry.js";
@@ -27,15 +28,18 @@ function actions(){
  };
 }
 function open(){
- if(!canvas?.ready)return warn(tr("Ouvre une scène.","Open a scene."));
+ if(!globalThis.canvas?.ready)return game.user.isGM?openCompatibility():warn(tr("Ouvre une scène.","Open a scene."));
  const active=source(), available=actions();
  const buttons=Object.entries(available).filter(([k])=>enabled(k)&&(k!=="hexTravel"||game.user.isGM)&&(k!=="flurry"||api().flurry.available()));
  panel(tr("Actions rapides","Quick actions"),`<label>${tr("Personnage","Character")}<select><option value="">${tr("Choisir un personnage…","Choose a character…")}</option>${list().map(t=>option(t.id,t.name,t===active)).join("")}</select></label>`+
  buttons.map(([k,[icon,name,hint]])=>`<button class="qm-row" data-qm="${k}"><i class="fa-solid fa-${icon}"></i><span>${name}<small>${hint}</small></span></button>`).join("")+
  (enabled("sideOnly")&&api().flurry.available()?'<button data-config>'+tr('Réglages du Déluge','Flurry settings')+'</button>':"")+
+ (game.user.isGM?`<button type="button" class="qm-row" data-compat><i class="fa-solid fa-puzzle-piece"></i><span>${tr("Gestionnaire de compatibilité","Smart Compatibility Manager")}</span></button>`:"")+
  (buttons.length?"":tr("Aucun outil disponible. Le MJ gère les outils dans les réglages du module.","No tools available. The GM manages tools in the module settings.")),d=>{
   const cfg=d.querySelector("[data-config]");
   if(cfg)cfg.onclick=()=>{d.close();run(()=>api().flurry.configure())};
+  const compatibility=d.querySelector("[data-compat]");
+  if(compatibility)compatibility.onclick=()=>run(openCompatibility);
   for(const b of d.querySelectorAll("[data-qm]"))b.onclick=()=>run(()=>{
    const t=list().find(t=>t.id===d.querySelector("select").value),k=b.dataset.qm;
    if(!t&&k!=="hexTravel"&&k!=="downtime"&&k!=="shops"&&k!=="wands"&&k!=="flurry"&&!(game.user.isGM&&k==="rest"))return warn(tr("Choisis un personnage.","Choose a character."));
@@ -59,6 +63,7 @@ Hooks.once("init",()=>{
  game.settings.register(ID,"localReactions",{scope:"world",restricted:true,config:true,name:tr("Suivre les réactions dans QOL MJ","Track reactions in QOL MJ"),hint:tr("Lit les usages explicites du chat et les compteurs compatibles. Signale les autres réactions à la main.","Read explicit chat use and compatible trackers. Mark other reactions manually."),type:Boolean,default:true});
  const publicAPI=(game.modules.get(ID).api??={});
  publicAPI.open=open;
+ publicAPI.compatibility={open:openCompatibility};
  registerDowntime(publicAPI);
 });
 function dock(){
@@ -74,10 +79,4 @@ Hooks.on("getSceneControlButtons",controls=>{
  if(tools)tools.qolMJ={name:"qolMJ",title:"QOL MJ",icon:"fa-solid fa-dice-d20",button:true,order:Object.keys(tools).length+10,onChange:()=>run(open)};
 });
 for(const hook of ["ready","renderHotbar","canvasReady"])Hooks.on(hook,()=>setTimeout(dock,0));
-Hooks.on("ready",()=>{
- if(game.user.isGM){
-  if(active("monk-flurry")||active("aid-assist"))warn(tr("Ancien module actif. Sa fonction équivalente est suspendue dans QOL MJ.","A legacy module is active. Its equivalent feature in QOL MJ is disabled."));
-  if(active("pf2e-auto-action-tracker"))warn(tr("Action Tracker actif. QOL MJ suspend le Déluge pour éviter un double décompte.","Action Tracker is active. QOL MJ disables Flurry of Blows to prevent double counting."));
- }
-});
 Hooks.on("canvasTearDown",()=>document.querySelector("dialog.qm")?.close());

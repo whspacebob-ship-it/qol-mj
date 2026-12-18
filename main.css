@@ -35,3 +35,12 @@ dialog.qm .qm-row span{min-width:0;overflow-wrap:anywhere}
 .qm-flight-hud{display:flex;align-items:center;justify-content:center}
 .qm .qm-flight-summary{padding:9px 12px;border:1px solid #647478;border-radius:5px}
 .qm .qm-flight-buttons{display:flex;gap:8px}
+dialog.qm.qm-compat{width:min(700px,95vw)}
+.qm-compat-top,.qm-compat-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center}
+.qm-compat-top button{width:auto}
+.qm-compat-list{list-style:none;margin:0;padding:0}
+.qm-compat-list li{padding:9px 0;border-bottom:1px solid #988c7861;overflow-wrap:anywhere}
+.qm-compat-list small{grid-column:1/-1}
+.qm-compat-list li>span{text-align:right;font-size:13px}
+.qm-compat-list [data-status="protected"],.qm-compat-list [data-status="review"]{font-weight:700}
+.qm-compat summary{cursor:pointer;padding:8px 0}

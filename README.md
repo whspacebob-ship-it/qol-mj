@@ -1,4 +1,4 @@
-# QOL MJ 1.9.2 · Pathfinder 2e
+# QOL MJ 1.10.0 · Pathfinder 2e
 
 [English guide](README-EN.md)
 
@@ -10,6 +10,12 @@ Dans **Langue de l’interface / Interface language**, laisse **Automatique** po
 
 Le module utilise les [paramètres de monde Foundry](https://foundryvtt.com/api/v14/classes/foundry.helpers.ClientSettings.html). [Force Client Settings](https://foundryvtt.com/packages/force-client-settings) peut rester installé pour le reste de la table. Aucun cadenas supplémentaire n’est nécessaire ici. Les anciennes préférences de navigateur sont ignorées. Les réglages du monde dont la clé est conservée restent actifs. Aucun réglage de Foundry, PF2e ou d’un autre module n’est modifié.
 
+
+## Gestionnaire de compatibilité
+
+En tant que MJ, ouvre **QOL MJ → Gestionnaire de compatibilité** depuis les outils du pion. Le tableau affiche les protections en cours, les chevauchements à vérifier et les dépendances déclarées des modules installés. **Vérifier les clients** compare la version QOL et les réglages du monde pour chaque personne connectée. Si un réglage exige un rechargement, le tableau le signale. Les clients qui ne répondent pas restent sans diagnostic.
+
+Quand **Better Merchant** est activé dans Toolbelt, QOL suspend ses propres transactions et garde les fiches et l’historique accessibles. Une carte de Déluge explicitement lancée via une macro liée de Toolbelt ne déclenche pas les Frappes automatiques de QOL. Le bouton manuel reste disponible. Le tableau signale les protections existantes pour les versions séparées d’Aider et du Déluge et pour Automated Action Tracker. Il lit les paramètres concernés sans modifier les autres modules.
 
 ## Installation et passage depuis les modules séparés
 

@@ -1,4 +1,4 @@
-import {ID,chatClass,enabled,esc,run} from "./shared.js";
+import {ID,chatClass,enabled,esc,run,canTrade} from "./shared.js";
 import {tr} from "./i18n.js";
 
 export const shopItem = item => item?.isOfType("physical") && !item.isCoinage &&
@@ -11,7 +11,10 @@ export const price = (item,quantity,percent) => Math.floor(
 export const copper = amount => `${amount} ${game.i18n.localize("PF2E.CurrencyAbbreviations.cp")}`;
 export const tradeName = mode => mode==="buy" ? tr("Achat","Purchase") : tr("Vente","Sale");
 
+export const tradePaused=()=>tr("Transactions QOL suspendues. Utilise la fiche du marchand ou vérifie Better Merchant dans Toolbelt.",
+ "QOL trades are paused. Use the merchant sheet or check Better Merchant in Toolbelt.");
 export async function order(merchant,character,mode,item,quantity,quote) {
+ if(!canTrade())throw Error(tradePaused());
  return chatClass().create({
   whisper:[],
   blind:false,
@@ -44,6 +47,7 @@ async function resolveOrder(message,request,userId) {
  if(current?.status!=="pending")return;
  let receipt = current;
  try {
+  if(!canTrade())throw Error(tradePaused());
   const user=game.users.get(userId);
   const merchant=game.actors.get(request.merchant);
   const character=typeof request.character==="string" ? await fromUuid(request.character) : null;
@@ -69,6 +73,7 @@ async function resolveOrder(message,request,userId) {
    const value=Reflect.get(target,key,target);
    return typeof value==="function" ? value.bind(target) : value;
   }});
+  if(!canTrade())throw Error(tradePaused());
   const moved=await seller.transferItemToActor(buyer,pricedItem,quantity,undefined,false,amount>0);
   if(!moved)throw Error(tr("PF2e n’a pas confirmé le transfert.","PF2e did not confirm the transfer."));
   receipt.status="success";
