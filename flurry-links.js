@@ -26,11 +26,14 @@ export function installFlurryLinks({hasFlurry,current,launch}){
  function spentCard(m){
   return m && (spent.has(m.id)||m.flags?.[ID]?.flurryStarted===true);
  }
- function start(actor,m){
+ function start(actor,m,automatic=false){
   if(spentCard(m))return warn(tr("Ce Déluge a déjà été lancé.","This Flurry has already been rolled."));
   if(!hasFlurry(actor))return warn(tr("Ce personnage n’a pas accès au Déluge de coups.","This character cannot use Flurry of Blows."));
   const token=current();
-  if(!token||token.actor.uuid!==actor.uuid)return warn(tr("Pion du moine introuvable. Vérifie la scène et le personnage attribué. Avec plusieurs pions, sélectionne celui à utiliser.","Monk token not found. Check the scene and assigned character. If there are several tokens, select the one to use."));
+  if(!token||token.actor.uuid!==actor.uuid){
+   if(automatic&&game.user.isGM)return;
+   return warn(tr("Pion du moine introuvable. Vérifie la scène et le personnage attribué. Avec plusieurs pions, sélectionne celui à utiliser.","Monk token not found. Check the scene and assigned character. If there are several tokens, select the one to use."));
+  }
   return launch(token,false,m?()=>{
    spent.add(m.id);
    for(const b of document.querySelectorAll("button.qm-flurry-launch[data-qm-source]")){
@@ -38,7 +41,7 @@ export function installFlurryLinks({hasFlurry,current,launch}){
    }
    // No new action card. If persistence is unavailable, keep the local guard.
    if(m.setFlag)Promise.resolve().then(()=>m.setFlag(ID,"flurryStarted",true)).catch(e=>console.warn(ID,e));
-  }:null);
+  }:null,{automatic});
  }
  function trigger(actor,short=false,m=null){
   const button=document.createElement("button");
@@ -104,7 +107,7 @@ export function installFlurryLinks({hasFlurry,current,launch}){
    warn(tr("Cible un ou deux adversaires puis clique sur « 2 Frappes » dans le chat.","Target one or two foes, then click “2 Strikes” in chat."));
    return;
   }
-  run(()=>start(actor,m));
+  run(()=>start(actor,m,true));
  });
  Hooks.on("deleteChatMessage",m=>{handled.delete(m.id);spent.delete(m.id)});
  Hooks.on("renderChatMessageHTML",(m,root)=>{

@@ -47,8 +47,7 @@ Hooks.on("renderChatMessageHTML",(m,el)=>{
  const node=el.querySelector(".flavor-text");
  if(node)node.innerHTML=flavor(info);
 });
-async function recharge(t){
- const combat=game.combat;
+async function recharge(t,combat){
  const DiceRoll=globalThis.foundry?.dice?.Roll??globalThis.Roll;
  const roll=await new DiceRoll("1d4").evaluate();
  const ready=combat.round+roll.total;
@@ -85,6 +84,17 @@ const turn=t=>game.combat?.started&&activeTokenId()===t.id?
 const counts=new Map(),used=new Set(),prefs=new Map();
 let busy=false;
 function count(t){return counts.get(turn(t))??0}
+function turnLimit(t){
+ const key=turn(t);
+ if(game.combat?.started&&!key)return tr("Ce n’est pas le tour du personnage.","It is not this character’s turn.");
+ if(remaining(t.actor))return tr("Déluge de coups en recharge.","Flurry of Blows is on cooldown.");
+ if(key&&(used.has(key)||t.actor.getFlag(ID,"turn")===key))return tr("Déluge déjà utilisé ce tour.","Flurry has already been used this turn.");
+ return "";
+}
+function combatPosition(){
+ const combat=game.combat;
+ return combat?.started?JSON.stringify([combat.id,combat.round,combat.turn,activeTokenId()]):null;
+}
 function eventFor(damage){
  const key=damage?"showDamageDialogs":"showCheckDialogs";
  return new MouseEvent("click",{shiftKey:!!game.user.settings?.[key]});
@@ -119,12 +129,14 @@ async function sendDamage(t,target,rolls){
  warn(tr("Dégâts spéciaux. Le MJ doit regrouper les dégâts avant les résistances.","Special damage. The GM must combine damage before applying resistances."));
  for(const r of rolls)await send(r,{kind:"manual"});
 }
-async function execute(t,ss,targets,start,onStrike){
+async function execute(t,ss,targets,start,onStrike,override=false){
  if(busy)return;
+ const limit=turnLimit(t);
+ if(limit&&!(override&&game.user.isGM))return warn(limit);
  const key=turn(t);
- if(game.combat?.started&&!key)return warn(tr("Attends le tour du moine.","Wait for the monk’s turn."));
- if(remaining(t.actor))return warn(tr("Déluge de coups en recharge.","Flurry of Blows is on cooldown."));
- if(key&&(used.has(key)||t.actor.getFlag(ID,"turn")===key))return warn(tr("Déluge déjà utilisé ce tour.","Flurry has already been used this turn."));
+ const position=combatPosition();
+ const combat=position?{id:game.combat.id,round:game.combat.round}:null;
+ const wasCooling=remaining(t.actor)>0;
  if(!hasFlurry(t.actor)||targets.some(x=>!x?.actor||x===t||!x.isVisible))return warn(tr("Cible un ou deux adversaires visibles.","Target one or two visible foes."));
  const privacy=visibility();
  if(privacy.messageMode==="blind"||privacy.rollMode==="blindroll")return warn(tr("Pour un jet aveugle, utilise les Frappes manuelles.","Use manual Strikes for a blind roll."));
@@ -134,7 +146,7 @@ async function execute(t,ss,targets,start,onStrike){
   refresh();
   const hits=[];
   for(let i=0;i<2;i++){
-   if(key!==turn(t))throw Error(tr("Le tour a changé.","The turn has changed."));
+   if(position!==combatPosition())throw Error(tr("Le tour a changé.","The turn has changed."));
    const target=targets[i],s=ss[i],map=Math.min(2,start+i);
    let outcome;
    const roll=await s.variants[map].roll({...args(target,map),callback:(_,o)=>{outcome=o}});
@@ -162,37 +174,43 @@ async function execute(t,ss,targets,start,onStrike){
  }catch(e){console.error(ID,e);warn(done+tr("/2 Frappes effectuées. ","/2 Strikes made. ")+e.message+tr(" Vérifie le chat avant de poursuivre."," Check chat before continuing."))}
  finally{
   try{
-   if(done&&key&&access(t.actor)==="monks-flurry"&&game.combat?.started)await recharge(t);
+   if(done&&combat&&game.combat?.id===combat.id&&game.combat.started&&!wasCooling&&access(t.actor)==="monks-flurry")await recharge(t,combat);
   }catch(e){console.error(ID,e);warn(tr("Vérifie la recharge dans le chat et gère le délai de 1d4 rounds manuellement si nécessaire.","Check the cooldown in chat and track the 1d4 rounds manually if needed."));}
   busy=false;refresh()
  }
 }
-function launch(t,config=false,onStrike=null){
+function launch(t,config=false,onStrike=null,{automatic=false}={}){
+ if(automatic&&(!t||busy||!hasFlurry(t.actor)||turnLimit(t)))return;
  if(busy)return warn(tr("Déluge en cours.","Flurry is already in progress."));
  if(!enabled("flurry"))return warn(tr("Le Déluge de QOL MJ est désactivé. Vérifie les réglages et les anciens modules.","QOL MJ Flurry is disabled. Check the world settings and legacy modules."));
  if(!t||!hasFlurry(t.actor))return warn(tr("Aucun moine ou archétype admissible sur cette scène. Vérifie le personnage attribué.","No eligible monk or archetype found on this scene. Check your assigned character."));
+ const limit=turnLimit(t);
+ const override=!!limit&&game.user.isGM;
+ if(limit&&!override)return warn(limit);
  const list=strikes(t.actor),targets=[...game.user.targets];
  if(!list.length)return warn(tr("Aucune Frappe à mains nues prête.","No unarmed Strike is ready."));
  if(!targets.length||targets.length>2)return warn(tr("Cible un ou deux adversaires.","Target one or two foes."));
  if(targets.length===1)targets.push(targets[0]);
  const selected=(prefs.get(t.actor.uuid)??[]).map(k=>list.find(s=>slug(s.item)===k));
- if(!config&&(list.length===1||selected.length===2&&selected.every(Boolean))){
+ if(!config&&!override&&(list.length===1||selected.length===2&&selected.every(Boolean))){
   return execute(t,list.length===1?[list[0],list[0]]:selected,targets,count(t),onStrike);
  }
- if(document.querySelector(".qm-flurry-setup"))return;
+ if(document.querySelector(".qm-flurry-setup[open]"))return;
  const d=document.createElement("dialog");d.className="qm-flurry-setup";theme(d);
  d.innerHTML='<form><strong>'+name()+'</strong>'+targets.map((x,i)=>
  '<label>'+tr("Frappe ","Strike ")+(i+1)+' → '+safe(x.name)+'<select name="hit'+i+'">'+list.map((s,j)=>'<option value="'+j+'" '+(selected[i]===s?"selected":"")+'>'+safe(s.label??s.item.name)+'</option>').join("")+'</select></label>').join("")+
- '<label>'+tr("Attaques déjà effectuées","Previous attacks")+'<select name="map"><option value="0">'+tr("Aucune","None")+'</option><option value="1">'+tr("Une","One")+'</option><option value="2">'+tr("Deux ou plus","Two or more")+'</option></select></label><small>'+tr("Frappes mémorisées pour cette session.","Strikes are remembered for this session.")+'</small><button>'+tr("Lancer les deux Frappes","Roll both Strikes")+'</button><button type="button">'+tr("Annuler","Cancel")+'</button></form>';
+ '<label>'+tr("Attaques déjà effectuées","Previous attacks")+'<select name="map"><option value="0">'+tr("Aucune","None")+'</option><option value="1">'+tr("Une","One")+'</option><option value="2">'+tr("Deux ou plus","Two or more")+'</option></select></label><small>'+tr("Frappes mémorisées pour cette session.","Strikes are remembered for this session.")+'</small>'+
+ (override?'<p>'+safe(limit)+'</p>':"")+'<button>'+(override?tr("Forcer les deux Frappes (MJ)","Force both Strikes (GM)"):tr("Lancer les deux Frappes","Roll both Strikes"))+'</button><button type="button">'+tr("Annuler","Cancel")+'</button></form>';
  const f=d.firstElementChild;f.elements.map.value=count(t);
+ const position=combatPosition();
  f.querySelector('[type=button]').onclick=()=>d.close();
  f.onsubmit=e=>{
   e.preventDefault();
   const pair=[list[f.elements.hit0.value],list[f.elements.hit1.value]];
   prefs.set(t.actor.uuid,pair.map(s=>slug(s.item)));
   d.close();
-  if(t!==current()||targets.some(x=>!game.user.targets.has(x)))return warn(tr("Sélection modifiée. Relance le Déluge.","Selection changed. Start Flurry again."));
-  run(()=>execute(t,pair,targets,Number(f.elements.map.value),onStrike));
+  if(t!==current()||targets.some(x=>!game.user.targets.has(x))||position!==combatPosition())return warn(tr("Sélection ou tour modifié. Relance le Déluge.","Selection or turn changed. Start Flurry again."));
+  run(()=>execute(t,pair,targets,Number(f.elements.map.value),onStrike,override));
  };
  d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 }
@@ -208,7 +226,7 @@ function refresh(){
  bar.innerHTML='<button><i class="fa-solid fa-hand-fist"></i> '+text+'</button><button aria-label="'+tr("Choisir les Frappes et la pénalité","Choose Strikes and penalty")+'" title="'+tr("Frappes et pénalité · attaques déjà comptées","Strikes and penalty · attacks counted")+' '+count(t)+'"><i class="fa-solid fa-sliders"></i></button>';
  bar.firstChild.onclick=()=>run(()=>launch(t));
  bar.lastChild.onclick=()=>run(()=>launch(t,true));
- for(const b of bar.children)b.disabled=!!(busy||spent||wait);
+ for(const b of bar.children)b.disabled=!!(busy||(!game.user.isGM&&(spent||wait)));
  bar.title=t.name??t.actor.name??tr("Moine","Monk");
  theme(bar);
  const hotbar=document.getElementById("hotbar");

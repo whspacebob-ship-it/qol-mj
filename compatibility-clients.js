@@ -1,6 +1,6 @@
 import { ID, enabled, canTrade } from "./shared.js";
 
-const build = "1.10.0";
+const build = "1.10.1";
 const channel = "module." + ID;
 const keys = [
  "aid", "flurry", "reactions", "localReactions", "rest", "recall", "flight", "shops",

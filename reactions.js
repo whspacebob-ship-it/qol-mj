@@ -97,7 +97,7 @@ export function reactions(t,x,subset,message){
  const spent=spentReaction(t);
  const target=x??[...game.user.targets][0];
  panel(tr("Réactions","Reactions")+" · "+t.name,`<p>${spent?tr("Réaction signalée comme utilisée.","Reaction marked as used."):tr("Vérifie le déclencheur, la portée et les exceptions avant de confirmer.","Check the trigger, reach and exceptions before confirming.")}</p>
- ${items.map((i,j)=>`<div class="qm-item"><b>${esc(i.name)}</b><button data-info="${j}">${tr("Lire","Read")}</button><button data-use="${j}" ${spent?"disabled":""}>${types[i.slug]==="move"?tr("Frapper","Strike"):i.slug==="shield-block"?(tracked?tr("Annoncer dans Zone MJ","Announce in Zone MJ"):tr("Bloquer les dégâts","Block damage")):tr("Signaler","Announce")}</button></div>`).join("")||`<p>${tr("Aucune réaction sur la fiche.","No reactions on the character sheet.")}</p>`}
+ ${items.map((i,j)=>`<div class="qm-item"><b>${esc(i.name)}</b><button data-info="${j}">${tr("Lire","Read")}</button><button data-use="${j}" ${spent?(game.user.isGM?"data-gm-override":"disabled"):""}>${spent&&game.user.isGM?tr("Forcer (MJ)","Force (GM)"):types[i.slug]==="move"?tr("Frapper","Strike"):i.slug==="shield-block"?(tracked?tr("Annoncer dans Zone MJ","Announce in Zone MJ"):tr("Bloquer les dégâts","Block damage")):tr("Signaler","Announce")}</button></div>`).join("")||`<p>${tr("Aucune réaction sur la fiche.","No reactions on the character sheet.")}</p>`}
  ${items.some(i=>types[i.slug]==="move")?`<label>${tr("Frappe sans pénalité contre","Strike without a multiple attack penalty against")} ${esc(target?.name??tr("une cible à désigner","a target of your choice"))}<select>${strikes.map((s,j)=>option(j,s.label??s.item.name)).join("")}</select></label>`:""}
  <small>${tr("« Signaler » publie la réaction. Pour les dégâts gérés par Zone MJ, le MJ valide le blocage et applique les dégâts dans son suivi. Pour Aider, utilise la carte préparée dans le chat.","“Announce” posts the reaction to chat. For damage managed by Zone MJ, the GM confirms the block and applies damage from its tracker. To Aid, use the prepared card in chat.")}</small>
  ${game.combat?.started&&enabled("localReactions")&&!externalReactionSpent(t)?`<button data-toggle>${spent?tr("Rétablir la réaction","Restore reaction"):tr("Marquer comme utilisée","Mark as used")}</button>`:""}`,d=>{
@@ -113,7 +113,9 @@ export function reactions(t,x,subset,message){
    return markReaction(t,true,{recorded:!!message});
   }
   if(b.dataset.info!==undefined){d.close();return items[b.dataset.info].sheet.render(true)}
-  const i=items[b.dataset.use];if(!i||spentReaction(t))return;
+  const i=items[b.dataset.use];if(!i)return;
+  if(spentReaction(t)&&!(game.user.isGM&&b.hasAttribute("data-gm-override")))
+   return warn(tr("Réaction déjà utilisée. Rouvre le panneau pour actualiser les options.","Reaction already used. Reopen the panel to refresh your options."));
   const release=beginReaction(t);
   if(!release)return;
   try{

@@ -1,4 +1,4 @@
-# QOL MJ 1.10.0 · Pathfinder 2e
+# QOL MJ 1.10.1 · Pathfinder 2e
 
 [English guide](README-EN.md)
 
@@ -45,6 +45,8 @@ La liste propose les pions visibles de la même alliance PF2e que le personnage 
 Utiliser le panneau ou la poignée de main du HUD (clic droit sur le token). Choisir un allié, une compétence, une description et le DD. Les cartes sont publiques. Préparer puis Réagir au moment du jet ou passer directement à la réaction. Le début du tour de l’allié rappelle une aide préparée à son auteur. La résolution via QOL MJ marque la réaction. L’allié peut lancer une compétence ou une Frappe depuis la carte avec le modificateur de circonstance. Pour une attaque, cibler d’abord l’adversaire et choisir la variante de pénalité. Les dons, relances, jets privés et résultats spéciaux restent soumis à l’arbitrage du MJ. Fermer les cartes expirées. La protection contre la réutilisation dépend du chat chargé. Éviter les clics simultanés du MJ et du joueur.
 
 ## Déluge de coups
+
+Pour arbitrer une exception, le MJ sélectionne le pion et ouvre **QOL MJ → Déluge de coups**. Si le Déluge a déjà été utilisé, si le personnage est en recharge ou si ce n’est pas son tour, le bouton **Forcer les deux Frappes (MJ)** permet de choisir les Frappes et la pénalité. Une recharge déjà en cours garde son échéance. Les cartes automatiques laissent le MJ lancer cette dérogation depuis un bouton. Dans **Réactions**, le bouton **Forcer (MJ)** permet aussi d’utiliser une réaction déjà comptée.
 
 Le joueur cible un ou deux adversaires. Sur sa fiche PF2e, dans les actions, il clique sur **2 Frappes** à côté du Déluge. Le menu QOL MJ fonctionne aussi. Si plusieurs Frappes sont possibles, il choisit la première, la seconde et le nombre d’attaques déjà faites. Le système effectue deux jets avec les paliers successifs de pénalité. Un avertissement indique une cible absente, le mauvais tour ou un pouvoir indisponible.
 

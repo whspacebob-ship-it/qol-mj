@@ -120,7 +120,9 @@ async function handle(m,action){
   return await update(m,{...p,phase:"result",value:Number(f.value),outcome:"gm"});
  }
  if(action==="roll"&&p.phase==="ready"&&(gm||m.isAuthor)&&h.actor.isOwner){
-  if(enabled("reactions")&&spentReaction(h)&&!confirm(tr("Réaction déjà signalée comme utilisée. As-tu une réaction supplémentaire ?","Your reaction is already marked as used. Do you have another reaction?")))return;
+  if(enabled("reactions")&&spentReaction(h)&&!confirm(game.user.isGM?
+   tr("La réaction est déjà utilisée. Lancer Aider par dérogation du MJ ?","The reaction is already spent. Use Aid with a GM override?"):
+   tr("Réaction déjà signalée comme utilisée. As-tu une réaction supplémentaire ?","Your reaction is already marked as used. Do you have another reaction?")))return;
   const a=h.actor,stat=a.getStatistic(p.skill);
   if(!stat)return warn(tr("Compétence indisponible.","Skill unavailable."));
   const release=beginReaction(h);

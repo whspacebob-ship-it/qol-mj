@@ -1,4 +1,4 @@
-# QOL MJ 1.10.0 · PF2e
+# QOL MJ 1.10.1 · PF2e
 
 ## Installation and GM settings
 
@@ -14,6 +14,8 @@ As GM, open **QOL MJ → Smart Compatibility Manager** from the token controls. 
 When Toolbelt’s **Better Merchant** is enabled, QOL pauses its own trades and keeps access to merchant sheets and transaction history. Using a linked Toolbelt macro to post a Flurry action card skips QOL’s automatic Strikes for that card. The manual button remains available. The manager lists the existing guards for standalone Aid and Flurry modules and for Automated Action Tracker. It reads the relevant settings and leaves third-party settings under GM control.
 
 ## Flurry of Blows
+
+Select the token and open **QOL MJ → Flurry of Blows** as GM. When Flurry was already used, is on cooldown, or it is another character’s turn, choose the Strikes and penalties and click **Force both Strikes (GM)**. An existing cooldown keeps its original expiry. In **Reactions**, use **Force (GM)** to allow an additional reaction when the counter is already spent.
 
 - For an assigned character, target one or two visible opponents. No need to select your own token when it is unique. On the PF2e character sheet, open Actions and click **2 Strikes** beside Flurry of Blows. The QOL MJ menu also works. The GM selects the monk’s token to act on their behalf.
 - The **Use Flurry from HUD or action cards** setting is on by default. A compatible public Flurry card from a HUD or macro rolls the Strikes if targets are already set. The sheet’s chat icon instead shares a card with a button. Private cards do not auto-roll. For a blind roll use manual Strikes. A macro that skips the native card must call QOL MJ or use its own automation. If another macro rolls Strikes, turn off automatic card handling to avoid duplicates.
